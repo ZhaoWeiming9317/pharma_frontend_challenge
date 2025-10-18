@@ -1,78 +1,28 @@
 /**
- * Axios client configuration
- * This is the real HTTP client that will be used throughout the app
+ * Axios HTTP client
+ * Centralized axios instance with interceptors configured
  */
 
 import axios from 'axios'
-import type { AxiosInstance, AxiosRequestConfig, AxiosResponse } from 'axios'
+import type { AxiosInstance } from 'axios'
+import { API_CONFIG } from './config'
+import { setupRequestInterceptor, setupResponseInterceptor } from './interceptors'
 
-// Create axios instance with default config
-const client: AxiosInstance = axios.create({
-  baseURL: import.meta.env.VITE_API_BASE_URL || '/api',
-  timeout: 10000,
-  headers: {
-    'Content-Type': 'application/json',
-  },
-})
+/**
+ * Create and configure the main HTTP client
+ */
+const createClient = (): AxiosInstance => {
+  const instance = axios.create(API_CONFIG)
+  
+  // Setup interceptors
+  setupRequestInterceptor(instance)
+  setupResponseInterceptor(instance)
+  
+  return instance
+}
 
-// Request interceptor
-client.interceptors.request.use(
-  (config) => {
-    // Add auth token if exists
-    const token = localStorage.getItem('token')
-    if (token) {
-      config.headers.Authorization = `Bearer ${token}`
-    }
-    
-    // Log request in development
-    if (import.meta.env.DEV) {
-      console.log('🚀 API Request:', config.method?.toUpperCase(), config.url)
-    }
-    
-    return config
-  },
-  (error) => {
-    console.error('❌ Request Error:', error)
-    return Promise.reject(error)
-  },
-)
+// Export the configured client instance
+export const client = createClient()
 
-// Response interceptor
-client.interceptors.response.use(
-  (response: AxiosResponse) => {
-    // Log response in development
-    if (import.meta.env.DEV) {
-      console.log('✅ API Response:', response.config.url, response.data)
-    }
-    return response
-  },
-  (error) => {
-    console.error('❌ Response Error:', error.response?.data || error.message)
-    
-    // Handle common errors
-    if (error.response) {
-      switch (error.response.status) {
-        case 401:
-          // Unauthorized - redirect to login
-          console.error('Unauthorized access')
-          break
-        case 403:
-          // Forbidden
-          console.error('Forbidden access')
-          break
-        case 404:
-          // Not found
-          console.error('Resource not found')
-          break
-        case 500:
-          // Server error
-          console.error('Server error')
-          break
-      }
-    }
-    
-    return Promise.reject(error)
-  },
-)
-
+// Default export for backward compatibility
 export default client

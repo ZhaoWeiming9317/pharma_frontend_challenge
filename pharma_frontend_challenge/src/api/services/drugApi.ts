@@ -3,7 +3,7 @@
  * Real API calls using axios - will be intercepted by MSW in mock mode
  */
 
-import client from './client'
+import client from '../client'
 import type { Drug, CreateDrugDto, UpdateDrugDto } from '@/types/drug'
 
 export const drugApi = {

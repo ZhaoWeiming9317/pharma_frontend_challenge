@@ -3,7 +3,7 @@
  * Real API calls using axios - will be intercepted by MSW in mock mode
  */
 
-import client from './client'
+import client from '../client'
 import type { AuditLog, AuditLogFilter } from '@/types/audit'
 
 export const auditApi = {
