@@ -16,6 +16,14 @@ const router = createRouter({
       },
     },
     {
+      path: '/pharmacies',
+      name: 'PharmacyManagement',
+      component: () => import('@/page/PharmacyManagement/index.vue'),
+      meta: {
+        title: '药房管理',
+      },
+    },
+    {
       path: '/demo',
       name: 'ComponentDemo',
       component: () => import('@/views/ComponentDemo.vue'),
