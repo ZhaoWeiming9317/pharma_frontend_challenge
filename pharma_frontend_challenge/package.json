@@ -8,6 +8,7 @@
   },
   "scripts": {
     "dev": "vite",
+    "mock": "vite --mode mock",
     "build": "run-p type-check \"build-only {@}\" --",
     "preview": "vite preview",
     "build-only": "vite build",
@@ -19,6 +20,7 @@
   },
   "dependencies": {
     "@element-plus/icons-vue": "^2.3.2",
+    "axios": "^1.12.2",
     "element-plus": "^2.11.5",
     "pinia": "^3.0.3",
     "vue": "^3.5.22",
@@ -37,6 +39,7 @@
     "eslint-plugin-oxlint": "~1.11.0",
     "eslint-plugin-vue": "~10.4.0",
     "jiti": "^2.5.1",
+    "msw": "^2.11.5",
     "npm-run-all2": "^8.0.4",
     "oxlint": "~1.11.0",
     "prettier": "3.6.2",
@@ -45,5 +48,10 @@
     "vite": "^7.1.7",
     "vite-plugin-vue-devtools": "^8.0.2",
     "vue-tsc": "^3.1.0"
+  },
+  "msw": {
+    "workerDirectory": [
+      "public"
+    ]
   }
 }

@@ -1,0 +1,11 @@
+.base-dialog {
+  &__content {
+    padding: 20px 0;
+  }
+
+  &__footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+  }
+}
