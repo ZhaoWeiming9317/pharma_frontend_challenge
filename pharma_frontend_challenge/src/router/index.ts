@@ -5,7 +5,15 @@ const router = createRouter({
   routes: [
     {
       path: '/',
-      redirect: '/demo',
+      redirect: '/drugs',
+    },
+    {
+      path: '/drugs',
+      name: 'DrugManagement',
+      component: () => import('@/page/DrugManagement/index.vue'),
+      meta: {
+        title: '药品管理',
+      },
     },
     {
       path: '/demo',
