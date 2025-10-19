@@ -9,6 +9,7 @@ export default {
     add: '添加',
     edit: '编辑',
     delete: '删除',
+    save: '保存',
     view: '查看',
     detail: '详情',
     viewDetail: '查看详情',
@@ -38,6 +39,7 @@ export default {
   drug: {
     title: '药品管理',
     addDrug: '添加药品',
+    editDrug: '编辑药品',
     drugId: '药品ID',
     drugName: '药品名称',
     manufacturer: '制造商',

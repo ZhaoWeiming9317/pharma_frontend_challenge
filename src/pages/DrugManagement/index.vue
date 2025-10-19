@@ -11,13 +11,26 @@
     </PageHeader>
 
     <!-- Drug List Table -->
-    <DrugTable :drugs="drugList.drugs.value" :loading="drugList.loading.value" />
+    <DrugTable
+      :drugs="drugList.drugs.value"
+      :loading="drugList.loading.value"
+      @edit="handleEdit"
+      @delete="handleDelete"
+    />
 
     <!-- Add Drug Dialog -->
     <AddDrugDialog
       v-model="dialogState.visible.value"
       :submitting="dialogState.submitting.value"
       @submit="handleAddDrug"
+    />
+
+    <!-- Edit Drug Dialog -->
+    <EditDrugDialog
+      v-model="editDialogState.visible.value"
+      :drug="editDialogState.drug.value"
+      :submitting="editDialogState.submitting.value"
+      @submit="handleUpdateDrug"
     />
   </div>
 </template>
@@ -26,13 +39,20 @@
 import { onMounted } from 'vue'
 import { Plus } from '@element-plus/icons-vue'
 import { PageHeader } from '@/components'
-import { DrugTable, AddDrugDialog, useAddDrugDialog } from './components'
+import {
+  DrugTable,
+  AddDrugDialog,
+  EditDrugDialog,
+  useAddDrugDialog,
+  useEditDrugDialog,
+} from './components'
 import { useDrugList } from './useDrugList'
-import type { CreateDrugDto } from '@/types/drug'
+import type { CreateDrugDto, UpdateDrugDto, Drug } from '@/types/drug'
 
 // Composables (page-level data management)
 const drugList = useDrugList()
 const dialogState = useAddDrugDialog()
+const editDialogState = useEditDrugDialog()
 
 // Handlers
 const handleAddDrug = async (data: CreateDrugDto) => {
@@ -44,6 +64,30 @@ const handleAddDrug = async (data: CreateDrugDto) => {
     // Error already handled in composable
   } finally {
     dialogState.submitting.value = false
+  }
+}
+
+const handleEdit = (drug: Drug) => {
+  editDialogState.open(drug)
+}
+
+const handleUpdateDrug = async (data: UpdateDrugDto) => {
+  editDialogState.submitting.value = true
+  try {
+    await drugList.updateDrug(data)
+    editDialogState.close()
+  } catch (error) {
+    // Error already handled in composable
+  } finally {
+    editDialogState.submitting.value = false
+  }
+}
+
+const handleDelete = async (drug: Drug) => {
+  try {
+    await drugList.deleteDrug(drug.id)
+  } catch (error) {
+    // Error already handled in composable
   }
 }
 

@@ -4,9 +4,9 @@
  */
 
 import { ref } from 'vue'
-import { ElMessage } from 'element-plus'
+import { ElMessage, ElMessageBox } from 'element-plus'
 import { drugApi } from '@/api'
-import type { Drug, CreateDrugDto } from '@/types/drug'
+import type { Drug, CreateDrugDto, UpdateDrugDto } from '@/types/drug'
 
 export const useDrugList = () => {
   const loading = ref(false)
@@ -38,10 +38,48 @@ export const useDrugList = () => {
     }
   }
 
+  const updateDrug = async (data: UpdateDrugDto) => {
+    try {
+      const response = await drugApi.updateDrug(data.id, data)
+      const index = drugs.value.findIndex((d) => d.id === data.id)
+      if (index !== -1) {
+        drugs.value[index] = response.data
+      }
+      ElMessage.success('药品更新成功')
+      return response.data
+    } catch (error) {
+      ElMessage.error('更新药品失败')
+      console.error('Failed to update drug:', error)
+      throw error
+    }
+  }
+
+  const deleteDrug = async (id: string) => {
+    try {
+      await ElMessageBox.confirm('确定要删除这个药品吗？', '警告', {
+        confirmButtonText: '确定',
+        cancelButtonText: '取消',
+        type: 'warning',
+      })
+
+      await drugApi.deleteDrug(id)
+      drugs.value = drugs.value.filter((d) => d.id !== id)
+      ElMessage.success('药品删除成功')
+    } catch (error: any) {
+      if (error !== 'cancel') {
+        ElMessage.error('删除药品失败')
+        console.error('Failed to delete drug:', error)
+        throw error
+      }
+    }
+  }
+
   return {
     loading,
     drugs,
     fetchDrugs,
     addDrug,
+    updateDrug,
+    deleteDrug,
   }
 }

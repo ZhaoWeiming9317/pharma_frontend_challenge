@@ -9,6 +9,7 @@ export default {
     add: 'Add',
     edit: 'Edit',
     delete: 'Delete',
+    save: 'Save',
     view: 'View',
     detail: 'Detail',
     viewDetail: 'View Detail',
@@ -38,6 +39,7 @@ export default {
   drug: {
     title: 'Drug Management',
     addDrug: 'Add Drug',
+    editDrug: 'Edit Drug',
     drugId: 'Drug ID',
     drugName: 'Drug Name',
     manufacturer: 'Manufacturer',
