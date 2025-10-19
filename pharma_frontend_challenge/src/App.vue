@@ -1,9 +1,13 @@
 <script setup lang="ts">
 import { RouterView } from 'vue-router'
+import LanguageSwitcher from './components/LanguageSwitcher.vue'
 </script>
 
 <template>
   <div id="app">
+    <div class="language-switcher">
+      <LanguageSwitcher />
+    </div>
     <RouterView />
   </div>
 </template>
@@ -21,6 +25,13 @@ body,
   height: 100%;
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
     sans-serif;
+}
+
+.language-switcher {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 1000;
 }
 
 #app {

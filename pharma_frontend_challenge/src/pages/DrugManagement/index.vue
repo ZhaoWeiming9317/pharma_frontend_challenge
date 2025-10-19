@@ -1,11 +1,11 @@
 <template>
   <div class="drug-management">
     <!-- Header -->
-    <PageHeader title="药品管理 / Drug Management">
+    <PageHeader :title="$t('drug.title')">
       <template #actions>
         <el-button type="primary" @click="dialogState.open()">
           <el-icon><Plus /></el-icon>
-          添加药品
+          {{ $t('drug.addDrug') }}
         </el-button>
       </template>
     </PageHeader>
