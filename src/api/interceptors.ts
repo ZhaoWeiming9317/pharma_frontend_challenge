@@ -5,6 +5,7 @@
 
 import type { AxiosInstance, AxiosResponse, InternalAxiosRequestConfig } from 'axios'
 import { ElMessage, ElMessageBox } from 'element-plus'
+import i18n from '@/i18n'
 import { AUTH_CONFIG } from './config'
 
 /**
@@ -48,11 +49,13 @@ export const setupRequestInterceptor = (client: AxiosInstance) => {
  * Display error messages to user
  */
 const showErrorMessage = (errors: string[] | string) => {
+  const t = i18n.global.t
+
   if (Array.isArray(errors) && errors.length > 0) {
     // Multiple errors - show in MessageBox
     const errorList = errors.map((err, index) => `${index + 1}. ${err}`).join('\n')
-    ElMessageBox.alert(errorList, '操作失败', {
-      confirmButtonText: '确定',
+    ElMessageBox.alert(errorList, t('errors.operationFailed'), {
+      confirmButtonText: t('common.confirm'),
       type: 'error',
       dangerouslyUseHTMLString: false,
     })
@@ -82,7 +85,8 @@ export const setupResponseInterceptor = (client: AxiosInstance) => {
       if (!skipAutoError && data && typeof data === 'object' && 'success' in data) {
         if (data.success === false) {
           // Business logic error
-          const errors = data.errors || [data.error || data.message || '操作失败']
+          const t = i18n.global.t
+          const errors = data.errors || [data.error || data.message || t('errors.operationFailed')]
           showErrorMessage(errors)
 
           // Still return the response, but caller can check success field
@@ -99,9 +103,11 @@ export const setupResponseInterceptor = (client: AxiosInstance) => {
       const skipAutoError = error.config?.headers?.['X-Skip-Auto-Error'] === 'true'
 
       if (!skipAutoError) {
+        const t = i18n.global.t
+
         // Extract error information
         const response = error.response
-        let errorMessage = '请求失败'
+        let errorMessage = t('errors.requestFailed')
         let errors: string[] = []
 
         if (response?.data) {
@@ -121,33 +127,33 @@ export const setupResponseInterceptor = (client: AxiosInstance) => {
         if (response) {
           switch (response.status) {
             case 400:
-              if (errors.length === 0) errorMessage = '请求参数错误'
+              if (errors.length === 0) errorMessage = t('errors.badRequest')
               break
             case 401:
-              errorMessage = '未授权，请登录'
+              errorMessage = t('errors.unauthorized')
               // TODO: Redirect to login
               break
             case 403:
-              errorMessage = '拒绝访问'
+              errorMessage = t('errors.forbidden')
               break
             case 404:
-              errorMessage = '请求的资源不存在'
+              errorMessage = t('errors.notFound')
               break
             case 500:
-              errorMessage = '服务器错误'
+              errorMessage = t('errors.serverError')
               break
             case 502:
-              errorMessage = '网关错误'
+              errorMessage = t('errors.badGateway')
               break
             case 503:
-              errorMessage = '服务不可用'
+              errorMessage = t('errors.serviceUnavailable')
               break
             case 504:
-              errorMessage = '网关超时'
+              errorMessage = t('errors.gatewayTimeout')
               break
           }
         } else if (error.request) {
-          errorMessage = '网络请求失败，请检查网络连接'
+          errorMessage = t('errors.networkError')
         }
 
         // Show error message

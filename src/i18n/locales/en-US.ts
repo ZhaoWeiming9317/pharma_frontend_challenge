@@ -29,14 +29,28 @@ export default {
     startDate: 'Start Date',
     endDate: 'End Date',
   },
-  
+
+  errors: {
+    requestFailed: 'Request Failed',
+    badRequest: 'Bad Request',
+    unauthorized: 'Unauthorized, Please Login',
+    forbidden: 'Forbidden',
+    notFound: 'Resource Not Found',
+    serverError: 'Server Error',
+    badGateway: 'Bad Gateway',
+    serviceUnavailable: 'Service Unavailable',
+    gatewayTimeout: 'Gateway Timeout',
+    networkError: 'Network Error, Please Check Your Connection',
+    operationFailed: 'Operation Failed',
+  },
+
   nav: {
     drugManagement: 'Drug Management',
     pharmacyManagement: 'Pharmacy Management',
     prescriptionManagement: 'Prescription Management',
     auditLogs: 'Audit Logs',
   },
-  
+
   drug: {
     title: 'Drug Management',
     addDrug: 'Add Drug',
@@ -52,7 +66,7 @@ export default {
     status: 'Status',
     expired: 'Expired',
     normal: 'Normal',
-    
+
     // Form labels
     form: {
       name: 'Drug Name',
@@ -62,7 +76,7 @@ export default {
       stock: 'Stock Quantity',
       limit: 'Limit Per Pharmacy',
     },
-    
+
     // Validation messages
     validation: {
       nameRequired: 'Please enter drug name',
@@ -78,7 +92,7 @@ export default {
       limitRequired: 'Please enter limit per pharmacy',
       limitMin: 'Limit must be greater than 0',
     },
-    
+
     // Messages
     messages: {
       addSuccess: 'Drug added successfully',
@@ -92,7 +106,7 @@ export default {
       checkForm: 'Please check the form',
     },
   },
-  
+
   pharmacy: {
     title: 'Pharmacy Management',
     pharmacyId: 'Pharmacy ID',
@@ -102,14 +116,14 @@ export default {
     allocationLimit: 'Allocation Limit',
     noAllocatedDrugs: 'No Allocated Drugs',
     totalPharmacies: 'Total {count} pharmacies',
-    
+
     // Messages
     messages: {
       loadFailed: 'Failed to load pharmacy list',
       loadDetailFailed: 'Failed to load pharmacy details',
     },
   },
-  
+
   prescription: {
     title: 'Prescription Management',
     prescriptionId: 'Prescription ID',
@@ -128,20 +142,21 @@ export default {
     errorMessage: 'Error Message',
     exceedsAllocation: 'Exceeds Allocation',
     fulfillPrescription: 'Fulfill Prescription',
-    fulfillConfirmMessage: 'Please confirm all drug information is correct before fulfilling the prescription',
-    
+    fulfillConfirmMessage:
+      'Please confirm all drug information is correct before fulfilling the prescription',
+
     // Status
     statusPending: 'Pending',
     statusFulfilled: 'Fulfilled',
     statusFailed: 'Failed',
-    
+
     // Stats
     stats: {
       pending: 'Pending',
       fulfilled: 'Fulfilled',
       failed: 'Failed',
     },
-    
+
     // Messages
     messages: {
       loadFailed: 'Failed to load prescription list',
@@ -152,7 +167,7 @@ export default {
       cannotFulfill: 'Cannot fulfill prescription due to issues',
     },
   },
-  
+
   audit: {
     title: 'Audit Logs',
     logId: 'Log ID',
@@ -167,18 +182,18 @@ export default {
     drugsDispensed: 'Drugs Dispensed',
     noDrugsDispensed: 'No Drugs Dispensed',
     failureReasons: 'Failure Reasons',
-    
+
     // Status
     statusSuccess: 'Success',
     statusFailed: 'Failed',
-    
+
     // Stats
     stats: {
       total: 'Total',
       success: 'Success',
       failed: 'Failed',
     },
-    
+
     // Filter
     filter: {
       title: 'Filter',
@@ -192,7 +207,7 @@ export default {
       search: 'Search',
       reset: 'Reset',
     },
-    
+
     // Detail
     detail: {
       title: 'Log Detail',
@@ -200,7 +215,7 @@ export default {
       errorInfo: 'Error Information',
       noError: 'No Error',
     },
-    
+
     // Messages
     messages: {
       loadFailed: 'Failed to load audit logs',
