@@ -5,11 +5,11 @@
     :clickable-rows="true"
     @row-click="handleRowClick"
   >
-    <el-table-column prop="id" :label="$t('audit.logId')" width="120" sortable />
-    <el-table-column prop="prescriptionId" :label="$t('audit.prescriptionId')" width="120" sortable />
-    <el-table-column prop="patientId" :label="$t('audit.patientId')" width="120" />
-    <el-table-column prop="pharmacyId" :label="$t('audit.pharmacyId')" width="120" />
-    <el-table-column prop="status" :label="$t('audit.status')" width="100" sortable>
+    <el-table-column prop="id" :label="$t('audit.logId')" min-width="120" sortable />
+    <el-table-column prop="prescriptionId" :label="$t('audit.prescriptionId')" min-width="140" sortable />
+    <el-table-column prop="patientId" :label="$t('audit.patientId')" min-width="120" />
+    <el-table-column prop="pharmacyId" :label="$t('audit.pharmacyId')" min-width="120" />
+    <el-table-column prop="status" :label="$t('audit.status')" min-width="100" sortable>
       <template #default="{ row }">
         <el-tag :type="row.status === 'SUCCESS' ? 'success' : 'danger'">
           {{ row.status === 'SUCCESS' ? $t('audit.statusSuccess') : $t('audit.statusFailed') }}

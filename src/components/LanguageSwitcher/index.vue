@@ -1,38 +1,43 @@
 <template>
-  <el-dropdown @command="handleCommand" trigger="click">
-    <el-button :icon="Operation" circle />
-    <template #dropdown>
-      <el-dropdown-menu>
-        <el-dropdown-item command="zh-CN" :disabled="currentLocale === 'zh-CN'">
-          <span :class="{ 'font-bold': currentLocale === 'zh-CN' }">简体中文</span>
-        </el-dropdown-item>
-        <el-dropdown-item command="en-US" :disabled="currentLocale === 'en-US'">
-          <span :class="{ 'font-bold': currentLocale === 'en-US' }">English</span>
-        </el-dropdown-item>
-      </el-dropdown-menu>
-    </template>
-  </el-dropdown>
+  <el-button @click="toggleLanguage" class="language-btn">
+    <el-icon><Promotion /></el-icon>
+    <span class="language-text">{{ currentLanguageText }}</span>
+  </el-button>
 </template>
 
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { Operation } from '@element-plus/icons-vue'
+import { Promotion } from '@element-plus/icons-vue'
 
 const { locale } = useI18n()
 
-const currentLocale = computed(() => locale.value)
+const currentLanguageText = computed(() => {
+  return locale.value === 'zh-CN' ? '中文' : 'EN'
+})
 
-const handleCommand = (command: string) => {
-  locale.value = command
-  localStorage.setItem('locale', command)
-  // 刷新页面以应用新语言（可选）
-  // location.reload()
+const toggleLanguage = () => {
+  const newLocale = locale.value === 'zh-CN' ? 'en-US' : 'zh-CN'
+  locale.value = newLocale
+  localStorage.setItem('locale', newLocale)
 }
 </script>
 
 <style scoped>
-.font-bold {
-  font-weight: 600;
+.language-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 500;
+  transition: all 0.3s;
+}
+
+.language-btn:hover {
+  transform: scale(1.05);
+}
+
+.language-text {
+  min-width: 28px;
+  text-align: center;
 }
 </style>

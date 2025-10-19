@@ -5,9 +5,9 @@
     :clickable-rows="true"
     @row-click="handleRowClick"
   >
-    <el-table-column prop="id" :label="$t('pharmacy.pharmacyId')" width="150" sortable />
-    <el-table-column prop="name" :label="$t('pharmacy.pharmacyName')" sortable />
-    <el-table-column :label="$t('common.actions')" width="150">
+    <el-table-column prop="id" :label="$t('pharmacy.pharmacyId')" min-width="150" sortable />
+    <el-table-column prop="name" :label="$t('pharmacy.pharmacyName')" min-width="200" />
+    <el-table-column :label="$t('common.actions')" width="180" fixed="right">
       <template #default="{ row }">
         <el-button type="primary" link @click.stop="handleViewDetail(row)">
           <el-icon><View /></el-icon>

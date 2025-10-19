@@ -1,15 +1,47 @@
 .data-table {
   width: 100%;
+  overflow: hidden;
 
   // Table styling
   :deep(.el-table) {
+    width: 100% !important;
     font-size: 14px;
+    
+    // Enable table to expand beyond container
+    table {
+      width: 100% !important;
+      table-layout: auto !important;
+    }
+    
+    // Enable horizontal scroll
+    .el-table__body-wrapper {
+      overflow-x: auto;
+      
+      &::-webkit-scrollbar {
+        height: 8px;
+      }
+      
+      &::-webkit-scrollbar-track {
+        background: #f1f1f1;
+        border-radius: 4px;
+      }
+      
+      &::-webkit-scrollbar-thumb {
+        background: #c1c1c1;
+        border-radius: 4px;
+        
+        &:hover {
+          background: #a8a8a8;
+        }
+      }
+    }
 
     // Header styling
     .el-table__header th {
       background-color: #f5f7fa;
       color: #606266;
       font-weight: 600;
+      white-space: nowrap;
     }
 
     // Row hover effect
@@ -18,10 +50,21 @@
         background-color: #f5f7fa;
       }
     }
+    
+    // Cell styling - prevent text wrapping
+    .el-table__cell {
+      white-space: nowrap;
+      padding: 12px 8px;
+    }
 
     // Empty state
     .el-table__empty-block {
       padding: 40px 0;
+    }
+    
+    // Fixed column shadow
+    .el-table__fixed-right {
+      box-shadow: -2px 0 8px rgba(0, 0, 0, 0.08);
     }
   }
 

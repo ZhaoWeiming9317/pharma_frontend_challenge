@@ -5,11 +5,11 @@
     :clickable-rows="true"
     @row-click="handleRowClick"
   >
-    <el-table-column prop="id" :label="$t('prescription.prescriptionId')" width="120" sortable />
-    <el-table-column prop="patientId" :label="$t('prescription.patientId')" width="120" />
-    <el-table-column prop="patientName" :label="$t('prescription.patientName')" width="150" />
-    <el-table-column prop="pharmacyId" :label="$t('prescription.pharmacyId')" width="120" />
-    <el-table-column prop="status" :label="$t('prescription.status')" width="120" sortable>
+    <el-table-column prop="id" :label="$t('prescription.prescriptionId')" min-width="140" sortable />
+    <el-table-column prop="patientId" :label="$t('prescription.patientId')" min-width="120" />
+    <el-table-column prop="patientName" :label="$t('prescription.patientName')" min-width="150" />
+    <el-table-column prop="pharmacyId" :label="$t('prescription.pharmacyId')" min-width="120" />
+    <el-table-column prop="status" :label="$t('prescription.status')" min-width="120" sortable>
       <template #default="{ row }">
         <el-tag :type="getStatusType(row.status)">
           {{ getStatusText(row.status) }}
