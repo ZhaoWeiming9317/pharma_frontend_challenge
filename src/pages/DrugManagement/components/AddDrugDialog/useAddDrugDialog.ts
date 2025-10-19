@@ -8,10 +8,16 @@ export const useAddDrugDialog = () => {
   const visible = ref(false)
   const submitting = ref(false)
 
+  /**
+   * Open add drug dialog
+   */
   const open = () => {
     visible.value = true
   }
 
+  /**
+   * Close add drug dialog
+   */
   const close = () => {
     visible.value = false
   }

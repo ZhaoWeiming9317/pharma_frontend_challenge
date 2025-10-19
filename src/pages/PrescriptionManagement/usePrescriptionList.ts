@@ -16,6 +16,11 @@ export const usePrescriptionList = () => {
     },
   })
 
+  /**
+   * Update prescription status locally after fulfillment
+   * @param id - Prescription ID
+   * @param status - New status ('FULFILLED' or 'FAILED')
+   */
   const updatePrescriptionStatus = (id: string, status: 'FULFILLED' | 'FAILED') => {
     const prescription = pagination.data.value.find((p) => p.id === id)
     if (prescription) {

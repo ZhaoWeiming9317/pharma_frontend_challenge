@@ -14,6 +14,10 @@ export const usePharmacyDetail = () => {
   const loading = ref(false)
   const pharmacy = ref<Pharmacy | null>(null)
 
+  /**
+   * Fetch pharmacy detail by ID
+   * @param id - Pharmacy ID
+   */
   const fetchPharmacyDetail = async (id: string) => {
     loading.value = true
     try {
@@ -27,11 +31,18 @@ export const usePharmacyDetail = () => {
     }
   }
 
+  /**
+   * Open dialog and fetch pharmacy detail
+   * @param item - Pharmacy item to view
+   */
   const open = async (item: PharmacyListItem) => {
     visible.value = true
     await fetchPharmacyDetail(item.id)
   }
 
+  /**
+   * Close dialog and reset state
+   */
   const close = () => {
     visible.value = false
     pharmacy.value = null

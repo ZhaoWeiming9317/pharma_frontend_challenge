@@ -13,6 +13,10 @@ export const usePrescriptionDetail = () => {
   const fulfilling = ref(false)
   const prescription = ref<PrescriptionDetail | null>(null)
 
+  /**
+   * Fetch prescription detail by ID
+   * @param id - Prescription ID
+   */
   const fetchPrescriptionDetail = async (id: string) => {
     loading.value = true
     try {
@@ -26,16 +30,29 @@ export const usePrescriptionDetail = () => {
     }
   }
 
+  /**
+   * Open dialog and fetch prescription detail
+   * @param item - Prescription item to view
+   */
   const open = async (item: Prescription) => {
     visible.value = true
     await fetchPrescriptionDetail(item.id)
   }
 
+  /**
+   * Close dialog and reset state
+   */
   const close = () => {
     visible.value = false
     prescription.value = null
   }
 
+  /**
+   * Fulfill prescription with confirmation
+   * @param id - Prescription ID
+   * @param onSuccess - Callback on successful fulfillment
+   * @param onError - Callback on fulfillment error with error messages
+   */
   const fulfillPrescription = async (
     id: string,
     onSuccess?: () => void,

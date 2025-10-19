@@ -22,11 +22,18 @@ export const useAuditLogs = () => {
     },
   })
 
+  /**
+   * Fetch audit logs with optional filters
+   * @param filters - Optional filter criteria for audit logs
+   */
   const fetchAuditLogs = async (filters?: AuditLogFilter) => {
     currentFilters.value = filters || {}
     await pagination.fetchData()
   }
 
+  /**
+   * Reset all filters and refresh data
+   */
   const resetFilters = () => {
     currentFilters.value = {}
     pagination.reset()
