@@ -14,8 +14,14 @@
     <DrugTable
       :drugs="drugList.drugs.value"
       :loading="drugList.loading.value"
+      :show-pagination="true"
+      :current-page="drugList.currentPage.value"
+      :page-size="drugList.pageSize.value"
+      :total="drugList.total.value"
       @edit="handleEdit"
       @delete="handleDelete"
+      @page-change="drugList.handlePageChange"
+      @size-change="drugList.handleSizeChange"
     />
 
     <!-- Add Drug Dialog -->

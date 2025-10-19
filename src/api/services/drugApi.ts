@@ -6,12 +6,24 @@
 import client from '../client'
 import type { Drug, CreateDrugDto, UpdateDrugDto } from '@/types/drug'
 
+export interface PaginationParams {
+  page?: number
+  pageSize?: number
+}
+
+export interface PaginatedResponse<T> {
+  data: T[]
+  total: number
+  page: number
+  pageSize: number
+}
+
 export const drugApi = {
   /**
-   * Get all drugs
+   * Get all drugs with pagination
    */
-  getDrugs: () => {
-    return client.get<Drug[]>('/drugs')
+  getDrugs: (params?: PaginationParams) => {
+    return client.get<PaginatedResponse<Drug>>('/drugs', { params })
   },
 
   /**

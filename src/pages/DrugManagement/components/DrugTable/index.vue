@@ -2,7 +2,13 @@
   <DataTable
     :data="drugs"
     :loading="loading"
+    :show-pagination="showPagination"
+    :current-page="currentPage"
+    :page-size="pageSize"
+    :total="total"
     :default-sort="{ prop: 'id', order: 'ascending' }"
+    @page-change="$emit('page-change', $event)"
+    @size-change="$emit('size-change', $event)"
   >
     <el-table-column prop="id" :label="$t('drug.drugId')" min-width="100" sortable />
     <el-table-column prop="name" :label="$t('drug.drugName')" min-width="150" sortable />
@@ -52,15 +58,25 @@ import type { Drug } from '@/types/drug'
 interface Props {
   drugs: Drug[]
   loading?: boolean
+  showPagination?: boolean
+  currentPage?: number
+  pageSize?: number
+  total?: number
 }
 
 interface Emits {
   (e: 'edit', drug: Drug): void
   (e: 'delete', drug: Drug): void
+  (e: 'page-change', page: number): void
+  (e: 'size-change', size: number): void
 }
 
 withDefaults(defineProps<Props>(), {
   loading: false,
+  showPagination: false,
+  currentPage: 1,
+  pageSize: 10,
+  total: 0,
 })
 
 const emit = defineEmits<Emits>()

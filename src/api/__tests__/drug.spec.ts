@@ -27,8 +27,21 @@ const mockDrugs: Drug[] = [
 ]
 
 const server = setupServer(
-  http.get('/api/drugs', () => {
-    return HttpResponse.json(mockDrugs)
+  http.get('/api/drugs', ({ request }) => {
+    const url = new URL(request.url)
+    const page = Number(url.searchParams.get('page')) || 1
+    const pageSize = Number(url.searchParams.get('pageSize')) || 10
+
+    const start = (page - 1) * pageSize
+    const end = start + pageSize
+    const paginatedDrugs = mockDrugs.slice(start, end)
+
+    return HttpResponse.json({
+      data: paginatedDrugs,
+      total: mockDrugs.length,
+      page,
+      pageSize,
+    })
   }),
   http.post('/api/drugs', async ({ request }) => {
     const body = (await request.json()) as CreateDrugDto
@@ -43,22 +56,22 @@ const server = setupServer(
     const { id } = params
     const body = (await request.json()) as Partial<Drug>
     const index = mockDrugs.findIndex((d) => d.id === id)
-    
+
     if (index === -1) {
       return HttpResponse.json({ error: 'Drug not found' }, { status: 404 })
     }
-    
+
     mockDrugs[index] = { ...mockDrugs[index]!, ...body, id: mockDrugs[index]!.id }
     return HttpResponse.json(mockDrugs[index])
   }),
   http.delete('/api/drugs/:id', ({ params }) => {
     const { id } = params
     const index = mockDrugs.findIndex((d) => d.id === id)
-    
+
     if (index === -1) {
       return HttpResponse.json({ error: 'Drug not found' }, { status: 404 })
     }
-    
+
     mockDrugs.splice(index, 1)
     return HttpResponse.json({}, { status: 204 })
   }),
@@ -70,22 +83,24 @@ afterAll(() => server.close())
 
 describe('Drug API', () => {
   describe('getDrugs', () => {
-    it('should fetch list of drugs', async () => {
-      const response = await drugApi.getDrugs()
-      const drugs = response.data
-      
-      expect(drugs).toHaveLength(2)
-      expect(drugs[0]).toHaveProperty('id', 'D001')
-      expect(drugs[0]).toHaveProperty('name', 'Aspirin')
-      expect(drugs[1]).toHaveProperty('id', 'D002')
-      expect(drugs[1]).toHaveProperty('name', 'Ibuprofen')
+    it('should fetch paginated list of drugs', async () => {
+      const response = await drugApi.getDrugs({ page: 1, pageSize: 10 })
+      const result = response.data
+
+      expect(result).toHaveProperty('data')
+      expect(result).toHaveProperty('total')
+      expect(result).toHaveProperty('page')
+      expect(result).toHaveProperty('pageSize')
+      expect(result.data).toHaveLength(2)
+      expect(result.data[0]).toHaveProperty('id', 'D001')
+      expect(result.data[0]).toHaveProperty('name', 'Aspirin')
     })
 
-    it('should return array of drugs with required fields', async () => {
+    it('should return drugs with required fields', async () => {
       const response = await drugApi.getDrugs()
-      const drugs = response.data
-      
-      drugs.forEach((drug) => {
+      const result = response.data
+
+      result.data.forEach((drug) => {
         expect(drug).toHaveProperty('id')
         expect(drug).toHaveProperty('name')
         expect(drug).toHaveProperty('manufacturer')

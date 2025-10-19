@@ -14,11 +14,20 @@ export const useDrugList = () => {
   const loading = ref(false)
   const drugs = ref<Drug[]>([])
 
+  // Pagination state
+  const currentPage = ref(1)
+  const pageSize = ref(10)
+  const total = ref(0)
+
   const fetchDrugs = async () => {
     loading.value = true
     try {
-      const response = await drugApi.getDrugs()
-      drugs.value = response.data
+      const response = await drugApi.getDrugs({
+        page: currentPage.value,
+        pageSize: pageSize.value,
+      })
+      drugs.value = response.data.data
+      total.value = response.data.total
     } catch (error) {
       ElMessage.error(t('drug.messages.loadFailed'))
       console.error('Failed to fetch drugs:', error)
@@ -30,7 +39,7 @@ export const useDrugList = () => {
   const addDrug = async (data: CreateDrugDto) => {
     try {
       const response = await drugApi.createDrug(data)
-      drugs.value.push(response.data)
+      await fetchDrugs() // Refresh to get updated pagination
       ElMessage.success(t('drug.messages.addSuccess'))
       return response.data
     } catch (error) {
@@ -58,17 +67,14 @@ export const useDrugList = () => {
 
   const deleteDrug = async (id: string) => {
     try {
-      await ElMessageBox.confirm(
-        t('drug.messages.deleteConfirm'),
-        t('common.warning'),
-        {
+      await ElMessageBox.confirm(t('drug.messages.deleteConfirm'), t('common.warning'), {
         confirmButtonText: t('common.confirm'),
         cancelButtonText: t('common.cancel'),
         type: 'warning',
       })
 
       await drugApi.deleteDrug(id)
-      drugs.value = drugs.value.filter((d) => d.id !== id)
+      await fetchDrugs() // Refresh to get updated pagination
       ElMessage.success(t('drug.messages.deleteSuccess'))
     } catch (error: any) {
       if (error !== 'cancel') {
@@ -79,12 +85,28 @@ export const useDrugList = () => {
     }
   }
 
+  const handlePageChange = (page: number) => {
+    currentPage.value = page
+    fetchDrugs()
+  }
+
+  const handleSizeChange = (size: number) => {
+    pageSize.value = size
+    currentPage.value = 1
+    fetchDrugs()
+  }
+
   return {
     loading,
     drugs,
+    currentPage,
+    pageSize,
+    total,
     fetchDrugs,
     addDrug,
     updateDrug,
     deleteDrug,
+    handlePageChange,
+    handleSizeChange,
   }
 }
