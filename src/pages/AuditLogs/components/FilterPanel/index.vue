@@ -1,12 +1,12 @@
 <template>
-  <el-card class="filter-panel">
-    <el-form :model="filters" inline>
+  <el-card class="filter-panel" shadow="never">
+    <el-form :model="filters" inline class="filter-form">
       <el-form-item :label="$t('audit.filter.patientId')">
         <el-input
           v-model="filters.patientId"
           :placeholder="$t('audit.filter.patientId')"
           clearable
-          style="width: 180px"
+          style="width: 200px"
         />
       </el-form-item>
 
@@ -15,7 +15,7 @@
           v-model="filters.pharmacyId"
           :placeholder="$t('audit.filter.pharmacyId')"
           clearable
-          style="width: 180px"
+          style="width: 200px"
         />
       </el-form-item>
 
@@ -69,7 +69,7 @@
 
 <script setup lang="ts">
 import { reactive } from 'vue'
-import { Search, RefreshLeft } from '@element-plus/icons-vue'
+import { Search, RefreshLeft, Filter, User, Shop } from '@element-plus/icons-vue'
 import type { AuditLogFilter } from '@/types/audit'
 
 interface Emits {
@@ -113,10 +113,9 @@ const handleReset = () => {
 .filter-panel {
   margin-bottom: 20px;
 
-  :deep(.el-form) {
-    .el-form-item {
-      margin-bottom: 0;
-    }
+  :deep(.el-form-item) {
+    margin-bottom: 16px;
+    margin-right: 16px;
   }
 }
 </style>
