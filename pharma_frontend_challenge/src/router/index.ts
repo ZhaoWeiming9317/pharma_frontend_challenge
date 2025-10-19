@@ -32,6 +32,14 @@ const router = createRouter({
       },
     },
     {
+      path: '/audit-logs',
+      name: 'AuditLogs',
+      component: () => import('@/page/AuditLogs/index.vue'),
+      meta: {
+        title: '审计日志',
+      },
+    },
+    {
       path: '/demo',
       name: 'ComponentDemo',
       component: () => import('@/views/ComponentDemo.vue'),
