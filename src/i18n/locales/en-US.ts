@@ -12,6 +12,7 @@ export default {
     view: 'View',
     detail: 'Detail',
     viewDetail: 'View Detail',
+    actions: 'Actions',
     loading: 'Loading...',
     noData: 'No Data',
     success: 'Success',
@@ -23,6 +24,8 @@ export default {
     pending: 'Pending',
     fulfilled: 'Fulfilled',
     execute: 'Execute',
+    startDate: 'Start Date',
+    endDate: 'End Date',
   },
   
   nav: {

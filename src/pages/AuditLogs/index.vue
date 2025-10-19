@@ -1,11 +1,11 @@
 <template>
   <div class="audit-logs">
     <!-- Header -->
-    <PageHeader title="审计日志 / Audit Logs">
+    <PageHeader :title="$t('audit.title')">
       <template #actions>
-        <el-tag type="info">总记录: {{ auditLogs.logs.value.length }}</el-tag>
-        <el-tag type="success">成功: {{ successCount }}</el-tag>
-        <el-tag type="danger">失败: {{ failedCount }}</el-tag>
+        <el-tag type="info">{{ $t('audit.stats.total') }}: {{ auditLogs.logs.value.length }}</el-tag>
+        <el-tag type="success">{{ $t('audit.stats.success') }}: {{ successCount }}</el-tag>
+        <el-tag type="danger">{{ $t('audit.stats.failed') }}: {{ failedCount }}</el-tag>
       </template>
     </PageHeader>
 

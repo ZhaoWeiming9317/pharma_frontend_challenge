@@ -5,23 +5,23 @@
     :clickable-rows="true"
     @row-click="handleRowClick"
   >
-    <el-table-column prop="id" label="日志ID" width="120" sortable />
-    <el-table-column prop="prescriptionId" label="处方ID" width="120" sortable />
-    <el-table-column prop="patientId" label="患者ID" width="120" />
-    <el-table-column prop="pharmacyId" label="药房ID" width="120" />
-    <el-table-column prop="status" label="状态" width="100" sortable>
+    <el-table-column prop="id" :label="$t('audit.logId')" width="120" sortable />
+    <el-table-column prop="prescriptionId" :label="$t('audit.prescriptionId')" width="120" sortable />
+    <el-table-column prop="patientId" :label="$t('audit.patientId')" width="120" />
+    <el-table-column prop="pharmacyId" :label="$t('audit.pharmacyId')" width="120" />
+    <el-table-column prop="status" :label="$t('audit.status')" width="100" sortable>
       <template #default="{ row }">
         <el-tag :type="row.status === 'SUCCESS' ? 'success' : 'danger'">
-          {{ row.status === 'SUCCESS' ? '成功' : '失败' }}
+          {{ row.status === 'SUCCESS' ? $t('audit.statusSuccess') : $t('audit.statusFailed') }}
         </el-tag>
       </template>
     </el-table-column>
-    <el-table-column prop="createdAt" label="创建时间" width="180" sortable />
-    <el-table-column label="操作" width="150" fixed="right">
+    <el-table-column prop="createdAt" :label="$t('audit.createdAt')" width="180" sortable />
+    <el-table-column :label="$t('common.actions')" width="150" fixed="right">
       <template #default="{ row }">
         <el-button type="primary" link @click.stop="handleViewDetail(row)">
           <el-icon><View /></el-icon>
-          查看详情
+          {{ $t('common.viewDetail') }}
         </el-button>
       </template>
     </el-table-column>

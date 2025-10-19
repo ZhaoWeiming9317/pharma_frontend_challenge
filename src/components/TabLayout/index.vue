@@ -2,10 +2,10 @@
   <div class="tab-layout">
     <div class="tab-header">
       <el-tabs v-model="activeTab" @tab-change="handleTabChange">
-        <el-tab-pane label="药品管理 / Drugs" name="drugs" />
-        <el-tab-pane label="药房管理 / Pharmacies" name="pharmacies" />
-        <el-tab-pane label="处方管理 / Prescriptions" name="prescriptions" />
-        <el-tab-pane label="审计日志 / Audit Logs" name="audit-logs" />
+        <el-tab-pane :label="$t('nav.drugManagement')" name="drugs" />
+        <el-tab-pane :label="$t('nav.pharmacyManagement')" name="pharmacies" />
+        <el-tab-pane :label="$t('nav.prescriptionManagement')" name="prescriptions" />
+        <el-tab-pane :label="$t('nav.auditLogs')" name="audit-logs" />
       </el-tabs>
     </div>
     <div class="tab-content">

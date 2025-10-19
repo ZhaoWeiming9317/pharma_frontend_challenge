@@ -12,6 +12,7 @@ export default {
     view: '查看',
     detail: '详情',
     viewDetail: '查看详情',
+    actions: '操作',
     loading: '加载中...',
     noData: '暂无数据',
     success: '成功',
@@ -23,6 +24,8 @@ export default {
     pending: '待处理',
     fulfilled: '已完成',
     execute: '执行',
+    startDate: '开始日期',
+    endDate: '结束日期',
   },
   
   nav: {

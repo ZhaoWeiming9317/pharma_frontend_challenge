@@ -1,52 +1,52 @@
 <template>
   <el-card class="filter-panel">
     <el-form :model="filters" inline>
-      <el-form-item label="患者ID">
+      <el-form-item :label="$t('audit.filter.patientId')">
         <el-input
           v-model="filters.patientId"
-          placeholder="输入患者ID"
+          :placeholder="$t('audit.filter.patientId')"
           clearable
           style="width: 180px"
         />
       </el-form-item>
 
-      <el-form-item label="药房ID">
+      <el-form-item :label="$t('audit.filter.pharmacyId')">
         <el-input
           v-model="filters.pharmacyId"
-          placeholder="输入药房ID"
+          :placeholder="$t('audit.filter.pharmacyId')"
           clearable
           style="width: 180px"
         />
       </el-form-item>
 
-      <el-form-item label="状态">
+      <el-form-item :label="$t('audit.filter.status')">
         <el-select
           v-model="filters.status"
-          placeholder="选择状态"
+          :placeholder="$t('audit.filter.status')"
           clearable
           style="width: 150px"
         >
-          <el-option label="成功" value="SUCCESS" />
-          <el-option label="失败" value="FAILED" />
+          <el-option :label="$t('audit.filter.statusSuccess')" value="SUCCESS" />
+          <el-option :label="$t('audit.filter.statusFailed')" value="FAILED" />
         </el-select>
       </el-form-item>
 
-      <el-form-item label="开始日期">
+      <el-form-item :label="$t('common.startDate')">
         <el-date-picker
           v-model="filters.startDate"
           type="date"
-          placeholder="选择开始日期"
+          :placeholder="$t('common.startDate')"
           format="YYYY-MM-DD"
           value-format="YYYY-MM-DD"
           style="width: 180px"
         />
       </el-form-item>
 
-      <el-form-item label="结束日期">
+      <el-form-item :label="$t('common.endDate')">
         <el-date-picker
           v-model="filters.endDate"
           type="date"
-          placeholder="选择结束日期"
+          :placeholder="$t('common.endDate')"
           format="YYYY-MM-DD"
           value-format="YYYY-MM-DD"
           style="width: 180px"
@@ -56,11 +56,11 @@
       <el-form-item>
         <el-button type="primary" @click="handleSearch">
           <el-icon><Search /></el-icon>
-          搜索
+          {{ $t('common.search') }}
         </el-button>
         <el-button @click="handleReset">
           <el-icon><RefreshLeft /></el-icon>
-          重置
+          {{ $t('common.reset') }}
         </el-button>
       </el-form-item>
     </el-form>

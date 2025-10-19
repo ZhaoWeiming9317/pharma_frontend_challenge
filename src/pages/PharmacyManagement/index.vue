@@ -1,9 +1,11 @@
 <template>
   <div class="pharmacy-management">
     <!-- Header -->
-    <PageHeader title="药房管理 / Pharmacy Management">
+    <PageHeader :title="$t('pharmacy.title')">
       <template #actions>
-        <el-tag type="info">共 {{ pharmacyList.pharmacies.value.length }} 家药房</el-tag>
+        <el-tag type="info">
+          {{ $t('pharmacy.totalPharmacies', { count: pharmacyList.pharmacies.value.length }) }}
+        </el-tag>
       </template>
     </PageHeader>
 

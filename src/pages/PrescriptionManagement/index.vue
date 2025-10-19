@@ -1,11 +1,11 @@
 <template>
   <div class="prescription-management">
     <!-- Header -->
-    <PageHeader title="处方管理 / Prescription Management">
+    <PageHeader :title="$t('prescription.title')">
       <template #actions>
-        <el-tag type="warning">待处理: {{ pendingCount }}</el-tag>
-        <el-tag type="success">已完成: {{ fulfilledCount }}</el-tag>
-        <el-tag type="danger">失败: {{ failedCount }}</el-tag>
+        <el-tag type="warning">{{ $t('prescription.stats.pending') }}: {{ pendingCount }}</el-tag>
+        <el-tag type="success">{{ $t('prescription.stats.fulfilled') }}: {{ fulfilledCount }}</el-tag>
+        <el-tag type="danger">{{ $t('prescription.stats.failed') }}: {{ failedCount }}</el-tag>
       </template>
     </PageHeader>
 

@@ -5,23 +5,23 @@
     :clickable-rows="true"
     @row-click="handleRowClick"
   >
-    <el-table-column prop="id" label="处方ID" width="120" sortable />
-    <el-table-column prop="patientId" label="患者ID" width="120" />
-    <el-table-column prop="patientName" label="患者姓名" width="150" />
-    <el-table-column prop="pharmacyId" label="药房ID" width="120" />
-    <el-table-column prop="status" label="状态" width="120" sortable>
+    <el-table-column prop="id" :label="$t('prescription.prescriptionId')" width="120" sortable />
+    <el-table-column prop="patientId" :label="$t('prescription.patientId')" width="120" />
+    <el-table-column prop="patientName" :label="$t('prescription.patientName')" width="150" />
+    <el-table-column prop="pharmacyId" :label="$t('prescription.pharmacyId')" width="120" />
+    <el-table-column prop="status" :label="$t('prescription.status')" width="120" sortable>
       <template #default="{ row }">
         <el-tag :type="getStatusType(row.status)">
           {{ getStatusText(row.status) }}
         </el-tag>
       </template>
     </el-table-column>
-    <el-table-column prop="createdAt" label="创建时间" width="180" sortable />
-    <el-table-column label="操作" width="200" fixed="right">
+    <el-table-column prop="createdAt" :label="$t('prescription.createdAt')" width="180" sortable />
+    <el-table-column :label="$t('common.actions')" width="200" fixed="right">
       <template #default="{ row }">
         <el-button type="primary" link @click.stop="handleViewDetail(row)">
           <el-icon><View /></el-icon>
-          查看详情
+          {{ $t('common.viewDetail') }}
         </el-button>
         <el-button
           v-if="row.status === 'PENDING'"
@@ -30,7 +30,7 @@
           @click.stop="handleFulfill(row)"
         >
           <el-icon><Check /></el-icon>
-          执行
+          {{ $t('common.execute') }}
         </el-button>
       </template>
     </el-table-column>
@@ -38,9 +38,12 @@
 </template>
 
 <script setup lang="ts">
+import { useI18n } from 'vue-i18n'
 import { DataTable } from '@/components'
 import { View, Check } from '@element-plus/icons-vue'
 import type { Prescription, PrescriptionStatus } from '@/types/prescription'
+
+const { t } = useI18n()
 
 interface Props {
   prescriptions: Prescription[]
@@ -68,10 +71,10 @@ const getStatusType = (status: PrescriptionStatus) => {
 }
 
 const getStatusText = (status: PrescriptionStatus) => {
-  const textMap = {
-    PENDING: '待处理',
-    FULFILLED: '已完成',
-    FAILED: '失败',
+  const textMap: Record<PrescriptionStatus, string> = {
+    PENDING: t('prescription.statusPending'),
+    FULFILLED: t('prescription.statusFulfilled'),
+    FAILED: t('prescription.statusFailed'),
   }
   return textMap[status] || status
 }

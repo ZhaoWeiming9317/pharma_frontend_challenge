@@ -5,13 +5,13 @@
     :clickable-rows="true"
     @row-click="handleRowClick"
   >
-    <el-table-column prop="id" label="药房ID" width="150" sortable />
-    <el-table-column prop="name" label="药房名称" sortable />
-    <el-table-column label="操作" width="150">
+    <el-table-column prop="id" :label="$t('pharmacy.pharmacyId')" width="150" sortable />
+    <el-table-column prop="name" :label="$t('pharmacy.pharmacyName')" sortable />
+    <el-table-column :label="$t('common.actions')" width="150">
       <template #default="{ row }">
         <el-button type="primary" link @click.stop="handleViewDetail(row)">
           <el-icon><View /></el-icon>
-          查看详情
+          {{ $t('common.viewDetail') }}
         </el-button>
       </template>
     </el-table-column>
