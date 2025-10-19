@@ -1,6 +1,6 @@
 /**
  * Prescription Store - Business logic for prescription validation and fulfillment
- * 
+ *
  * This store DOES NOT manage prescription list data (that's in page-level composables).
  * It only provides reusable business logic for prescription processing.
  */
@@ -21,7 +21,7 @@ export const usePrescriptionStore = defineStore('prescription', () => {
    * Checks: drug expiry, pharmacy allocation limits
    */
   const validatePrescription = async (
-    prescription: PrescriptionDetail
+    prescription: PrescriptionDetail,
   ): Promise<{ valid: boolean; errors: string[] }> => {
     const drugStore = useDrugStore()
     const pharmacyStore = usePharmacyStore()
@@ -42,7 +42,7 @@ export const usePrescriptionStore = defineStore('prescription', () => {
       const withinLimit = await pharmacyStore.checkAllocationLimit(
         prescription.pharmacyId,
         drug.drugId,
-        drug.dosage
+        drug.dosage,
       )
       if (!withinLimit) {
         errors.push(`药品 ${drug.drugName} (${drug.drugId}) 超出药房限额`)
@@ -67,7 +67,7 @@ export const usePrescriptionStore = defineStore('prescription', () => {
   const fulfillPrescription = async (
     id: string,
     onSuccess?: () => void,
-    onError?: (errors: string[]) => void
+    onError?: (errors: string[]) => void,
   ) => {
     try {
       await ElMessageBox.confirm('确认要执行此处方吗？', '确认操作', {
@@ -83,12 +83,41 @@ export const usePrescriptionStore = defineStore('prescription', () => {
         ElMessage.success('处方执行成功')
         onSuccess?.()
       } else {
-        ElMessage.error('处方执行失败')
-        onError?.(response.data.errors || [])
+        // Show detailed error messages
+        const errors = response.data.errors || []
+        if (errors.length > 0) {
+          // Show all errors in a message box for better readability
+          const errorList = errors.map((err, index) => `${index + 1}. ${err}`).join('\n')
+          ElMessageBox.alert(errorList, '处方执行失败', {
+            confirmButtonText: '确定',
+            type: 'error',
+            dangerouslyUseHTMLString: false,
+          })
+        } else {
+          ElMessage.error('处方执行失败')
+        }
+        onError?.(errors)
       }
     } catch (error: any) {
       if (error !== 'cancel') {
-        ElMessage.error('处方执行失败')
+        // Try to extract error details from response
+        const errorMessage = error.response?.data?.error || '处方执行失败'
+        const errors = error.response?.data?.errors || []
+
+        if (errors.length > 0) {
+          // Show all errors in a message box
+          const errorList = errors
+            .map((err: string, index: number) => `${index + 1}. ${err}`)
+            .join('\n')
+          ElMessageBox.alert(errorList, '处方执行失败', {
+            confirmButtonText: '确定',
+            type: 'error',
+            dangerouslyUseHTMLString: false,
+          })
+        } else {
+          ElMessage.error(errorMessage)
+        }
+
         console.error('Failed to fulfill prescription:', error)
       }
     } finally {
