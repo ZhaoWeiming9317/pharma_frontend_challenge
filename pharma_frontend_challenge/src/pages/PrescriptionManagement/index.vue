@@ -1,16 +1,13 @@
 <template>
   <div class="prescription-management">
     <!-- Header -->
-    <el-card class="header-card">
-      <div class="header-content">
-        <h2>处方管理 / Prescription Management</h2>
-        <div class="stats">
-          <el-tag type="warning">待处理: {{ pendingCount }}</el-tag>
-          <el-tag type="success">已完成: {{ fulfilledCount }}</el-tag>
-          <el-tag type="danger">失败: {{ failedCount }}</el-tag>
-        </div>
-      </div>
-    </el-card>
+    <PageHeader title="处方管理 / Prescription Management">
+      <template #actions>
+        <el-tag type="warning">待处理: {{ pendingCount }}</el-tag>
+        <el-tag type="success">已完成: {{ fulfilledCount }}</el-tag>
+        <el-tag type="danger">失败: {{ failedCount }}</el-tag>
+      </template>
+    </PageHeader>
 
     <!-- Prescription List Table -->
     <PrescriptionTable
@@ -33,6 +30,7 @@
 
 <script setup lang="ts">
 import { computed, onMounted } from 'vue'
+import { PageHeader } from '@/components/common'
 import { PrescriptionTable, PrescriptionDetailDialog } from './components'
 import { usePrescriptionList, usePrescriptionDetail } from './composables'
 import type { Prescription, PrescriptionDetail } from '@/types/prescription'
@@ -102,26 +100,5 @@ onMounted(() => {
   padding: 20px;
   background-color: #f5f7fa;
   min-height: 100vh;
-
-  .header-card {
-    margin-bottom: 20px;
-
-    .header-content {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-
-      h2 {
-        margin: 0;
-        font-size: 24px;
-        color: #303133;
-      }
-
-      .stats {
-        display: flex;
-        gap: 12px;
-      }
-    }
-  }
 }
 </style>

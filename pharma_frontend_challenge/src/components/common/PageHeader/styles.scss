@@ -1,0 +1,45 @@
+.page-header {
+  margin-bottom: 20px;
+
+  &__content {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+
+    &--left {
+      justify-content: flex-start;
+    }
+
+    &--center {
+      justify-content: center;
+    }
+
+    &--space-between {
+      justify-content: space-between;
+    }
+  }
+
+  &__title {
+    h2 {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 600;
+      color: #303133;
+      line-height: 1.2;
+    }
+  }
+
+  &__subtitle {
+    margin: 4px 0 0 0;
+    font-size: 14px;
+    color: #909399;
+    line-height: 1.5;
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+  }
+}

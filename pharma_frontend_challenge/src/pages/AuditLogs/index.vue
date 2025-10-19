@@ -1,16 +1,13 @@
 <template>
   <div class="audit-logs">
     <!-- Header -->
-    <el-card class="header-card">
-      <div class="header-content">
-        <h2>审计日志 / Audit Logs</h2>
-        <div class="stats">
-          <el-tag type="info">总记录: {{ auditLogs.logs.value.length }}</el-tag>
-          <el-tag type="success">成功: {{ successCount }}</el-tag>
-          <el-tag type="danger">失败: {{ failedCount }}</el-tag>
-        </div>
-      </div>
-    </el-card>
+    <PageHeader title="审计日志 / Audit Logs">
+      <template #actions>
+        <el-tag type="info">总记录: {{ auditLogs.logs.value.length }}</el-tag>
+        <el-tag type="success">成功: {{ successCount }}</el-tag>
+        <el-tag type="danger">失败: {{ failedCount }}</el-tag>
+      </template>
+    </PageHeader>
 
     <!-- Filter Panel -->
     <FilterPanel @search="handleSearch" @reset="handleReset" />
@@ -32,6 +29,7 @@
 
 <script setup lang="ts">
 import { computed, onMounted } from 'vue'
+import { PageHeader } from '@/components/common'
 import { FilterPanel, AuditLogsTable, AuditLogDetailDialog } from './components'
 import { useAuditLogs, useAuditLogDetail } from './composables'
 import type { AuditLog, AuditLogFilter } from '@/types/audit'
@@ -73,26 +71,5 @@ onMounted(() => {
   padding: 20px;
   background-color: #f5f7fa;
   min-height: 100vh;
-
-  .header-card {
-    margin-bottom: 20px;
-
-    .header-content {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-
-      h2 {
-        margin: 0;
-        font-size: 24px;
-        color: #303133;
-      }
-
-      .stats {
-        display: flex;
-        gap: 12px;
-      }
-    }
-  }
 }
 </style>

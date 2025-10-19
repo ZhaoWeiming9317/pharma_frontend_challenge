@@ -1,15 +1,14 @@
 <template>
   <div class="drug-management">
     <!-- Header -->
-    <el-card class="header-card">
-      <div class="header-content">
-        <h2>药品管理 / Drug Management</h2>
+    <PageHeader title="药品管理 / Drug Management">
+      <template #actions>
         <el-button type="primary" @click="dialogState.open()">
           <el-icon><Plus /></el-icon>
           添加药品
         </el-button>
-      </div>
-    </el-card>
+      </template>
+    </PageHeader>
 
     <!-- Drug List Table -->
     <DrugTable :drugs="drugList.drugs.value" :loading="drugList.loading.value" />
@@ -26,6 +25,7 @@
 <script setup lang="ts">
 import { onMounted } from 'vue'
 import { Plus } from '@element-plus/icons-vue'
+import { PageHeader } from '@/components/common'
 import { DrugTable, AddDrugDialog } from './components'
 import { useDrugList, useAddDrugDialog } from './composables'
 import type { CreateDrugDto } from '@/types/drug'
@@ -58,21 +58,5 @@ onMounted(() => {
   padding: 20px;
   background-color: #f5f7fa;
   min-height: 100vh;
-
-  .header-card {
-    margin-bottom: 20px;
-
-    .header-content {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-
-      h2 {
-        margin: 0;
-        font-size: 24px;
-        color: #303133;
-      }
-    }
-  }
 }
 </style>

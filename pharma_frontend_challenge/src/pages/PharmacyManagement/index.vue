@@ -1,12 +1,11 @@
 <template>
   <div class="pharmacy-management">
     <!-- Header -->
-    <el-card class="header-card">
-      <div class="header-content">
-        <h2>药房管理 / Pharmacy Management</h2>
+    <PageHeader title="药房管理 / Pharmacy Management">
+      <template #actions>
         <el-tag type="info">共 {{ pharmacyList.pharmacies.value.length }} 家药房</el-tag>
-      </div>
-    </el-card>
+      </template>
+    </PageHeader>
 
     <!-- Pharmacy List Table -->
     <PharmacyTable
@@ -26,6 +25,7 @@
 
 <script setup lang="ts">
 import { onMounted } from 'vue'
+import { PageHeader } from '@/components/common'
 import { PharmacyTable, PharmacyDetailDialog } from './components'
 import { usePharmacyList, usePharmacyDetail } from './composables'
 import type { PharmacyListItem } from '@/types/pharmacy'
@@ -50,21 +50,5 @@ onMounted(() => {
   padding: 20px;
   background-color: #f5f7fa;
   min-height: 100vh;
-
-  .header-card {
-    margin-bottom: 20px;
-
-    .header-content {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-
-      h2 {
-        margin: 0;
-        font-size: 24px;
-        color: #303133;
-      }
-    }
-  }
 }
 </style>
