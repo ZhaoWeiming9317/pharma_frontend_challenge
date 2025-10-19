@@ -1,45 +1,29 @@
 /**
  * Drug list management composable
- * Similar to React custom hooks
+ * Uses unified pagination composable
  */
 
-import { ref } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { useI18n } from 'vue-i18n'
+import { usePagination } from '@/composables/usePagination'
 import { drugApi } from '@/api'
 import type { Drug, CreateDrugDto, UpdateDrugDto } from '@/types/drug'
 
 export const useDrugList = () => {
   const { t } = useI18n()
-  const loading = ref(false)
-  const drugs = ref<Drug[]>([])
 
-  // Pagination state
-  const currentPage = ref(1)
-  const pageSize = ref(10)
-  const total = ref(0)
-
-  const fetchDrugs = async () => {
-    loading.value = true
-    try {
-      const response = await drugApi.getDrugs({
-        page: currentPage.value,
-        pageSize: pageSize.value,
-      })
-      drugs.value = response.data.data
-      total.value = response.data.total
-    } catch (error) {
-      ElMessage.error(t('drug.messages.loadFailed'))
-      console.error('Failed to fetch drugs:', error)
-    } finally {
-      loading.value = false
-    }
-  }
+  // Use unified pagination composable
+  const pagination = usePagination<Drug>({
+    fetchFn: async (params) => {
+      const response = await drugApi.getDrugs(params)
+      return response.data
+    },
+  })
 
   const addDrug = async (data: CreateDrugDto) => {
     try {
       const response = await drugApi.createDrug(data)
-      await fetchDrugs() // Refresh to get updated pagination
+      await pagination.refresh() // Refresh to get updated pagination
       ElMessage.success(t('drug.messages.addSuccess'))
       return response.data
     } catch (error) {
@@ -52,10 +36,7 @@ export const useDrugList = () => {
   const updateDrug = async (data: UpdateDrugDto) => {
     try {
       const response = await drugApi.updateDrug(data.id, data)
-      const index = drugs.value.findIndex((d) => d.id === data.id)
-      if (index !== -1) {
-        drugs.value[index] = response.data
-      }
+      await pagination.refresh() // Refresh to get updated data
       ElMessage.success(t('drug.messages.updateSuccess'))
       return response.data
     } catch (error) {
@@ -74,7 +55,7 @@ export const useDrugList = () => {
       })
 
       await drugApi.deleteDrug(id)
-      await fetchDrugs() // Refresh to get updated pagination
+      await pagination.refresh() // Refresh to get updated pagination
       ElMessage.success(t('drug.messages.deleteSuccess'))
     } catch (error: any) {
       if (error !== 'cancel') {
@@ -85,28 +66,20 @@ export const useDrugList = () => {
     }
   }
 
-  const handlePageChange = (page: number) => {
-    currentPage.value = page
-    fetchDrugs()
-  }
-
-  const handleSizeChange = (size: number) => {
-    pageSize.value = size
-    currentPage.value = 1
-    fetchDrugs()
-  }
-
   return {
-    loading,
-    drugs,
-    currentPage,
-    pageSize,
-    total,
-    fetchDrugs,
+    // Expose pagination state and methods
+    loading: pagination.loading,
+    drugs: pagination.data,
+    currentPage: pagination.currentPage,
+    pageSize: pagination.pageSize,
+    total: pagination.total,
+    fetchDrugs: pagination.fetchData,
+    handlePageChange: pagination.handlePageChange,
+    handleSizeChange: pagination.handleSizeChange,
+
+    // Business logic methods
     addDrug,
     updateDrug,
     deleteDrug,
-    handlePageChange,
-    handleSizeChange,
   }
 }

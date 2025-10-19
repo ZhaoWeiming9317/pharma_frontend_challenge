@@ -5,13 +5,16 @@
 
 import client from '../client'
 import type { AuditLog, AuditLogFilter } from '@/types/audit'
+import type { PaginationParams, PaginatedResponse } from '@/types/pagination'
+
+export interface AuditLogQuery extends PaginationParams, AuditLogFilter {}
 
 export const auditApi = {
   /**
-   * Get audit logs with optional filters
+   * Get audit logs with optional filters and pagination
    */
-  getAuditLogs: (filters?: AuditLogFilter) => {
-    return client.get<AuditLog[]>('/audit-logs', { params: filters })
+  getAuditLogs: (params?: AuditLogQuery) => {
+    return client.get<PaginatedResponse<AuditLog>>('/audit-logs', { params })
   },
 
   /**

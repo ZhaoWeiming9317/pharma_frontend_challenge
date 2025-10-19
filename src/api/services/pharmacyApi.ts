@@ -5,13 +5,14 @@
 
 import client from '../client'
 import type { Pharmacy, PharmacyListItem } from '@/types/pharmacy'
+import type { PaginationParams, PaginatedResponse } from '@/types/pagination'
 
 export const pharmacyApi = {
   /**
-   * Get all pharmacies (list view)
+   * Get all pharmacies (list view) with pagination
    */
-  getPharmacies: () => {
-    return client.get<PharmacyListItem[]>('/pharmacies')
+  getPharmacies: (params?: PaginationParams) => {
+    return client.get<PaginatedResponse<PharmacyListItem>>('/pharmacies', { params })
   },
 
   /**

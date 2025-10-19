@@ -5,18 +5,7 @@
 
 import client from '../client'
 import type { Drug, CreateDrugDto, UpdateDrugDto } from '@/types/drug'
-
-export interface PaginationParams {
-  page?: number
-  pageSize?: number
-}
-
-export interface PaginatedResponse<T> {
-  data: T[]
-  total: number
-  page: number
-  pageSize: number
-}
+import type { PaginationParams, PaginatedResponse } from '@/types/pagination'
 
 export const drugApi = {
   /**

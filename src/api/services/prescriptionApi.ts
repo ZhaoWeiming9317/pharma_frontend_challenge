@@ -5,13 +5,14 @@
 
 import client from '../client'
 import type { Prescription, PrescriptionDetail, FulfillmentResponse } from '@/types/prescription'
+import type { PaginationParams, PaginatedResponse } from '@/types/pagination'
 
 export const prescriptionApi = {
   /**
-   * Get all prescriptions
+   * Get all prescriptions with pagination
    */
-  getPrescriptions: () => {
-    return client.get<Prescription[]>('/prescriptions')
+  getPrescriptions: (params?: PaginationParams) => {
+    return client.get<PaginatedResponse<Prescription>>('/prescriptions', { params })
   },
 
   /**
