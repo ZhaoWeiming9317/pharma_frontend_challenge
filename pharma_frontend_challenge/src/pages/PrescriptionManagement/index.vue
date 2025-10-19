@@ -33,21 +33,23 @@ import { computed, onMounted } from 'vue'
 import { PageHeader } from '@/components'
 import { PrescriptionTable, PrescriptionDetailDialog } from './components'
 import { usePrescriptionList, usePrescriptionDetail } from './composables'
+import { usePrescriptionStore } from '@/stores'
 import type { Prescription, PrescriptionDetail } from '@/types/prescription'
 
-// Composables
+// Composables (page-level data management)
 const prescriptionList = usePrescriptionList()
 const detailState = usePrescriptionDetail()
+
+// Store (business logic only)
+const prescriptionStore = usePrescriptionStore()
 
 // Computed stats
 const pendingCount = computed(
   () => prescriptionList.prescriptions.value.filter((p) => p.status === 'PENDING').length,
 )
-
 const fulfilledCount = computed(
   () => prescriptionList.prescriptions.value.filter((p) => p.status === 'FULFILLED').length,
 )
-
 const failedCount = computed(
   () => prescriptionList.prescriptions.value.filter((p) => p.status === 'FAILED').length,
 )
@@ -58,15 +60,15 @@ const handleViewDetail = async (prescription: Prescription) => {
 }
 
 const handleFulfill = async (prescription: Prescription) => {
-  await detailState.fulfillPrescription(
+  await prescriptionStore.fulfillPrescription(
     prescription.id,
     () => {
-      // On success
+      // On success - update status and refresh list
       prescriptionList.updatePrescriptionStatus(prescription.id, 'FULFILLED')
       prescriptionList.fetchPrescriptions()
     },
-    (errors) => {
-      // On error
+    (errors: string[]) => {
+      // On error - update status
       prescriptionList.updatePrescriptionStatus(prescription.id, 'FAILED')
       console.error('Fulfillment errors:', errors)
     },
@@ -74,15 +76,15 @@ const handleFulfill = async (prescription: Prescription) => {
 }
 
 const handleFulfillFromDialog = async (prescription: PrescriptionDetail) => {
-  await detailState.fulfillPrescription(
+  await prescriptionStore.fulfillPrescription(
     prescription.id,
     () => {
-      // On success
+      // On success - update status and refresh list
       prescriptionList.updatePrescriptionStatus(prescription.id, 'FULFILLED')
       prescriptionList.fetchPrescriptions()
     },
-    (errors) => {
-      // On error
+    (errors: string[]) => {
+      // On error - update status
       prescriptionList.updatePrescriptionStatus(prescription.id, 'FAILED')
       console.error('Fulfillment errors:', errors)
     },

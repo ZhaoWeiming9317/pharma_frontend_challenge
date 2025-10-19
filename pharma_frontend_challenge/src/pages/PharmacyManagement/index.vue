@@ -30,7 +30,7 @@ import { PharmacyTable, PharmacyDetailDialog } from './components'
 import { usePharmacyList, usePharmacyDetail } from './composables'
 import type { PharmacyListItem } from '@/types/pharmacy'
 
-// Composables
+// Composables (page-level data management)
 const pharmacyList = usePharmacyList()
 const detailState = usePharmacyDetail()
 

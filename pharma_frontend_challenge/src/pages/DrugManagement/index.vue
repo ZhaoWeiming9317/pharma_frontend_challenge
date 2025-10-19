@@ -30,7 +30,7 @@ import { DrugTable, AddDrugDialog } from './components'
 import { useDrugList, useAddDrugDialog } from './composables'
 import type { CreateDrugDto } from '@/types/drug'
 
-// Composables (similar to React hooks)
+// Composables (page-level data management)
 const drugList = useDrugList()
 const dialogState = useAddDrugDialog()
 
