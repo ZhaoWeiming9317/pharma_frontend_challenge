@@ -58,6 +58,18 @@ This project uses **MSW (Mock Service Worker)** for API mocking. The mock server
 ### Testing
 
 ```bash
+# Run unit tests (watch mode)
+npm run test
+
+# Run tests once
+npm run test:run
+
+# Run tests with UI
+npm run test:ui
+
+# Run tests with coverage
+npm run test:coverage
+
 # Run linting checks
 npm run lint
 
@@ -65,7 +77,10 @@ npm run lint
 npm run type-check
 ```
 
-**Note:** Unit/E2E tests are not configured in this project yet.
+**Test Coverage:**
+- ✅ Utility functions (validation logic)
+- ✅ Composables (DataTable logic)
+- ✅ API services (Drug CRUD operations)
 
 ### Build
 
@@ -124,6 +139,7 @@ pharma_frontend_challenge/
 - **HTTP Client**: Axios
 - **Mock API**: MSW (Mock Service Worker)
 - **Build Tool**: Vite
+- **Testing**: Vitest + Vue Test Utils
 - **Linting**: ESLint + oxlint
 - **Formatting**: Prettier
 
