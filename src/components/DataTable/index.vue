@@ -1,10 +1,5 @@
 <template>
-  <el-card
-    v-if="showCard"
-    class="data-table"
-    :shadow="cardShadow"
-    :body-style="cardBodyStyle"
-  >
+  <el-card v-if="showCard" class="data-table" :shadow="cardShadow" :body-style="cardBodyStyle">
     <el-table
       :data="data"
       :loading="loading"
@@ -78,7 +73,7 @@
 import { useDataTable } from './useDataTable'
 import type { DataTableProps, DataTableEmits } from './types'
 
-const props = withDefaults(defineProps<DataTableProps>(), {
+const _props = withDefaults(defineProps<DataTableProps>(), {
   showCard: true,
   cardShadow: 'never',
   clickableRows: false,

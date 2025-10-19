@@ -5,7 +5,7 @@
 import { ref } from 'vue'
 import { ElMessage } from 'element-plus'
 import { pharmacyApi } from '@/api'
-import type { PharmacyListItem, Pharmacy } from '@/types/pharmacy'
+import type { PharmacyListItem } from '@/types/pharmacy'
 
 export const usePharmacyList = () => {
   const loading = ref(false)

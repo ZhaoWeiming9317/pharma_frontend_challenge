@@ -69,7 +69,7 @@
 
 <script setup lang="ts">
 import { reactive } from 'vue'
-import { Search, RefreshLeft, Filter, User, Shop } from '@element-plus/icons-vue'
+import { Search, RefreshLeft } from '@element-plus/icons-vue'
 import type { AuditLogFilter } from '@/types/audit'
 
 interface Emits {
@@ -89,13 +89,13 @@ const filters = reactive<AuditLogFilter>({
 
 const handleSearch = () => {
   const activeFilters: AuditLogFilter = {}
-  
+
   if (filters.patientId) activeFilters.patientId = filters.patientId
   if (filters.pharmacyId) activeFilters.pharmacyId = filters.pharmacyId
   if (filters.status) activeFilters.status = filters.status
   if (filters.startDate) activeFilters.startDate = filters.startDate
   if (filters.endDate) activeFilters.endDate = filters.endDate
-  
+
   emit('search', activeFilters)
 }
 

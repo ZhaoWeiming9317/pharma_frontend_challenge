@@ -3,7 +3,7 @@
  * Request and response interceptors for authentication, logging, and error handling
  */
 
-import type { AxiosInstance, AxiosRequestConfig, AxiosResponse, InternalAxiosRequestConfig } from 'axios'
+import type { AxiosInstance, AxiosResponse, InternalAxiosRequestConfig } from 'axios'
 import { AUTH_CONFIG } from './config'
 
 /**
@@ -17,12 +17,12 @@ export const setupRequestInterceptor = (client: AxiosInstance) => {
       if (token) {
         config.headers.Authorization = `${AUTH_CONFIG.tokenPrefix} ${token}`
       }
-      
+
       // Log request in development
       if (import.meta.env.DEV) {
         console.log('🚀 API Request:', config.method?.toUpperCase(), config.url)
       }
-      
+
       return config
     },
     (error) => {
@@ -46,7 +46,7 @@ export const setupResponseInterceptor = (client: AxiosInstance) => {
     },
     (error) => {
       console.error('❌ Response Error:', error.response?.data || error.message)
-      
+
       // Handle common errors
       if (error.response) {
         switch (error.response.status) {
@@ -68,7 +68,7 @@ export const setupResponseInterceptor = (client: AxiosInstance) => {
             break
         }
       }
-      
+
       return Promise.reject(error)
     },
   )

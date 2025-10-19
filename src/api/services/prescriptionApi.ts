@@ -4,12 +4,7 @@
  */
 
 import client from '../client'
-import type {
-  Prescription,
-  PrescriptionDetail,
-  FulfillmentRequest,
-  FulfillmentResponse,
-} from '@/types/prescription'
+import type { Prescription, PrescriptionDetail, FulfillmentResponse } from '@/types/prescription'
 
 export const prescriptionApi = {
   /**

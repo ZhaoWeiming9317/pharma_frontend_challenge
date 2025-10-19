@@ -5,7 +5,12 @@
     :clickable-rows="true"
     @row-click="handleRowClick"
   >
-    <el-table-column prop="id" :label="$t('prescription.prescriptionId')" min-width="140" sortable />
+    <el-table-column
+      prop="id"
+      :label="$t('prescription.prescriptionId')"
+      min-width="140"
+      sortable
+    />
     <el-table-column prop="patientId" :label="$t('prescription.patientId')" min-width="120" />
     <el-table-column prop="patientName" :label="$t('prescription.patientName')" min-width="150" />
     <el-table-column prop="pharmacyId" :label="$t('prescription.pharmacyId')" min-width="120" />
@@ -43,6 +48,12 @@ import { DataTable } from '@/components'
 import { View, Check } from '@element-plus/icons-vue'
 import type { Prescription, PrescriptionStatus } from '@/types/prescription'
 
+withDefaults(defineProps<Props>(), {
+  loading: false,
+})
+
+const emit = defineEmits<Emits>()
+
 const { t } = useI18n()
 
 interface Props {
@@ -54,12 +65,6 @@ interface Emits {
   (e: 'view-detail', prescription: Prescription): void
   (e: 'fulfill', prescription: Prescription): void
 }
-
-withDefaults(defineProps<Props>(), {
-  loading: false,
-})
-
-const emit = defineEmits<Emits>()
 
 const getStatusType = (status: PrescriptionStatus) => {
   const typeMap = {

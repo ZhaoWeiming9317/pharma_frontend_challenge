@@ -60,8 +60,6 @@ const handleAddDrug = async (data: CreateDrugDto) => {
   try {
     await drugList.addDrug(data)
     dialogState.close()
-  } catch (error) {
-    // Error already handled in composable
   } finally {
     dialogState.submitting.value = false
   }
@@ -76,19 +74,13 @@ const handleUpdateDrug = async (data: UpdateDrugDto) => {
   try {
     await drugList.updateDrug(data)
     editDialogState.close()
-  } catch (error) {
-    // Error already handled in composable
   } finally {
     editDialogState.submitting.value = false
   }
 }
 
 const handleDelete = async (drug: Drug) => {
-  try {
-    await drugList.deleteDrug(drug.id)
-  } catch (error) {
-    // Error already handled in composable
-  }
+  await drugList.deleteDrug(drug.id)
 }
 
 // Lifecycle
