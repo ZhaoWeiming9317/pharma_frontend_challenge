@@ -79,46 +79,19 @@ export const usePrescriptionStore = defineStore('prescription', () => {
       fulfilling.value = true
       const response = await prescriptionApi.fulfillPrescription(id)
 
+      // Interceptor has already handled error display
       if (response.data.success) {
         ElMessage.success('处方执行成功')
         onSuccess?.()
       } else {
-        // Show detailed error messages
-        const errors = response.data.errors || []
-        if (errors.length > 0) {
-          // Show all errors in a message box for better readability
-          const errorList = errors.map((err, index) => `${index + 1}. ${err}`).join('\n')
-          ElMessageBox.alert(errorList, '处方执行失败', {
-            confirmButtonText: '确定',
-            type: 'error',
-            dangerouslyUseHTMLString: false,
-          })
-        } else {
-          ElMessage.error('处方执行失败')
-        }
-        onError?.(errors)
+        // Error already shown by interceptor, just call callback
+        onError?.(response.data.errors || [])
       }
     } catch (error: any) {
+      // Error already shown by interceptor
       if (error !== 'cancel') {
-        // Try to extract error details from response
-        const errorMessage = error.response?.data?.error || '处方执行失败'
         const errors = error.response?.data?.errors || []
-
-        if (errors.length > 0) {
-          // Show all errors in a message box
-          const errorList = errors
-            .map((err: string, index: number) => `${index + 1}. ${err}`)
-            .join('\n')
-          ElMessageBox.alert(errorList, '处方执行失败', {
-            confirmButtonText: '确定',
-            type: 'error',
-            dangerouslyUseHTMLString: false,
-          })
-        } else {
-          ElMessage.error(errorMessage)
-        }
-
-        console.error('Failed to fulfill prescription:', error)
+        onError?.(errors)
       }
     } finally {
       fulfilling.value = false

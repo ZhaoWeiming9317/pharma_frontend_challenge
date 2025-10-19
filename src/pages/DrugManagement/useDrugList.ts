@@ -21,16 +21,11 @@ export const useDrugList = () => {
   })
 
   const addDrug = async (data: CreateDrugDto) => {
-    try {
-      const response = await drugApi.createDrug(data)
-      await pagination.refresh() // Refresh to get updated pagination
-      ElMessage.success(t('drug.messages.addSuccess'))
-      return response.data
-    } catch (error) {
-      ElMessage.error(t('drug.messages.addFailed'))
-      console.error('Failed to add drug:', error)
-      throw error
-    }
+    // Error already handled by interceptor
+    const response = await drugApi.createDrug(data)
+    await pagination.refresh() // Refresh to get updated pagination
+    ElMessage.success(t('drug.messages.addSuccess'))
+    return response.data
   }
 
   return {
