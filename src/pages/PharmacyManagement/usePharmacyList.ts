@@ -1,32 +1,30 @@
 /**
  * Pharmacy list management composable
+ * Uses unified pagination composable
  */
 
-import { ref } from 'vue'
-import { ElMessage } from 'element-plus'
+import { usePagination } from '@/composables/usePagination'
 import { pharmacyApi } from '@/api'
 import type { PharmacyListItem } from '@/types/pharmacy'
 
 export const usePharmacyList = () => {
-  const loading = ref(false)
-  const pharmacies = ref<PharmacyListItem[]>([])
-
-  const fetchPharmacies = async () => {
-    loading.value = true
-    try {
-      const response = await pharmacyApi.getPharmacies()
-      pharmacies.value = response.data
-    } catch (error) {
-      ElMessage.error('加载药房列表失败')
-      console.error('Failed to fetch pharmacies:', error)
-    } finally {
-      loading.value = false
-    }
-  }
+  // Use unified pagination composable
+  const pagination = usePagination<PharmacyListItem>({
+    fetchFn: async (params) => {
+      const response = await pharmacyApi.getPharmacies(params)
+      return response.data
+    },
+  })
 
   return {
-    loading,
-    pharmacies,
-    fetchPharmacies,
+    // Expose pagination state and methods
+    loading: pagination.loading,
+    pharmacies: pagination.data,
+    currentPage: pagination.currentPage,
+    pageSize: pagination.pageSize,
+    total: pagination.total,
+    fetchPharmacies: pagination.fetchData,
+    handlePageChange: pagination.handlePageChange,
+    handleSizeChange: pagination.handleSizeChange,
   }
 }

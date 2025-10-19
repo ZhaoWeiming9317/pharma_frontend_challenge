@@ -4,7 +4,9 @@
     <PageHeader :title="$t('prescription.title')">
       <template #actions>
         <el-tag type="warning">{{ $t('prescription.stats.pending') }}: {{ pendingCount }}</el-tag>
-        <el-tag type="success">{{ $t('prescription.stats.fulfilled') }}: {{ fulfilledCount }}</el-tag>
+        <el-tag type="success"
+          >{{ $t('prescription.stats.fulfilled') }}: {{ fulfilledCount }}</el-tag
+        >
         <el-tag type="danger">{{ $t('prescription.stats.failed') }}: {{ failedCount }}</el-tag>
       </template>
     </PageHeader>
@@ -13,8 +15,14 @@
     <PrescriptionTable
       :prescriptions="prescriptionList.prescriptions.value"
       :loading="prescriptionList.loading.value"
+      :show-pagination="true"
+      :current-page="prescriptionList.currentPage.value"
+      :page-size="prescriptionList.pageSize.value"
+      :total="prescriptionList.total.value"
       @view-detail="handleViewDetail"
       @fulfill="handleFulfill"
+      @page-change="prescriptionList.handlePageChange"
+      @size-change="prescriptionList.handleSizeChange"
     />
 
     <!-- Prescription Detail Dialog -->

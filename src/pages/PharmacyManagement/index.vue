@@ -13,7 +13,13 @@
     <PharmacyTable
       :pharmacies="pharmacyList.pharmacies.value"
       :loading="pharmacyList.loading.value"
+      :show-pagination="true"
+      :current-page="pharmacyList.currentPage.value"
+      :page-size="pharmacyList.pageSize.value"
+      :total="pharmacyList.total.value"
       @view-detail="handleViewDetail"
+      @page-change="pharmacyList.handlePageChange"
+      @size-change="pharmacyList.handleSizeChange"
     />
 
     <!-- Pharmacy Detail Dialog -->

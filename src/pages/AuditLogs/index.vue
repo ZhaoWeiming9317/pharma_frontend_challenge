@@ -3,7 +3,9 @@
     <!-- Header -->
     <PageHeader :title="$t('audit.title')">
       <template #actions>
-        <el-tag type="info">{{ $t('audit.stats.total') }}: {{ auditLogs.logs.value.length }}</el-tag>
+        <el-tag type="info"
+          >{{ $t('audit.stats.total') }}: {{ auditLogs.logs.value.length }}</el-tag
+        >
         <el-tag type="success">{{ $t('audit.stats.success') }}: {{ successCount }}</el-tag>
         <el-tag type="danger">{{ $t('audit.stats.failed') }}: {{ failedCount }}</el-tag>
       </template>
@@ -16,14 +18,17 @@
     <AuditLogsTable
       :logs="auditLogs.logs.value"
       :loading="auditLogs.loading.value"
+      :show-pagination="true"
+      :current-page="auditLogs.currentPage.value"
+      :page-size="auditLogs.pageSize.value"
+      :total="auditLogs.total.value"
       @view-detail="handleViewDetail"
+      @page-change="auditLogs.handlePageChange"
+      @size-change="auditLogs.handleSizeChange"
     />
 
     <!-- Audit Log Detail Dialog -->
-    <AuditLogDetailDialog
-      v-model="detailState.visible.value"
-      :log="detailState.log.value"
-    />
+    <AuditLogDetailDialog v-model="detailState.visible.value" :log="detailState.log.value" />
   </div>
 </template>
 

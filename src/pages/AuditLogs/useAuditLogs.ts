@@ -1,40 +1,49 @@
 /**
  * Audit logs management composable
+ * Uses unified pagination composable with filter support
  */
 
 import { ref } from 'vue'
-import { ElMessage } from 'element-plus'
+import { usePagination } from '@/composables/usePagination'
 import { auditApi } from '@/api'
 import type { AuditLog, AuditLogFilter } from '@/types/audit'
 
 export const useAuditLogs = () => {
-  const loading = ref(false)
-  const logs = ref<AuditLog[]>([])
   const currentFilters = ref<AuditLogFilter>({})
 
+  // Use unified pagination composable
+  const pagination = usePagination<AuditLog>({
+    fetchFn: async (params) => {
+      const response = await auditApi.getAuditLogs({
+        ...params,
+        ...currentFilters.value, // Merge filter params
+      })
+      return response.data
+    },
+  })
+
   const fetchAuditLogs = async (filters?: AuditLogFilter) => {
-    loading.value = true
     currentFilters.value = filters || {}
-    
-    try {
-      const response = await auditApi.getAuditLogs(filters)
-      logs.value = response.data
-    } catch (error) {
-      ElMessage.error('加载审计日志失败')
-      console.error('Failed to fetch audit logs:', error)
-    } finally {
-      loading.value = false
-    }
+    await pagination.fetchData()
   }
 
   const resetFilters = () => {
     currentFilters.value = {}
-    fetchAuditLogs()
+    pagination.reset()
+    pagination.fetchData()
   }
 
   return {
-    loading,
-    logs,
+    // Expose pagination state and methods
+    loading: pagination.loading,
+    logs: pagination.data,
+    currentPage: pagination.currentPage,
+    pageSize: pagination.pageSize,
+    total: pagination.total,
+    handlePageChange: pagination.handlePageChange,
+    handleSizeChange: pagination.handleSizeChange,
+
+    // Filter methods
     currentFilters,
     fetchAuditLogs,
     resetFilters,

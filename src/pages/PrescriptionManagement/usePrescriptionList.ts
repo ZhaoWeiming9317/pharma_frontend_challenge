@@ -1,40 +1,40 @@
 /**
  * Prescription list management composable
+ * Uses unified pagination composable
  */
 
-import { ref } from 'vue'
-import { ElMessage } from 'element-plus'
+import { usePagination } from '@/composables/usePagination'
 import { prescriptionApi } from '@/api'
 import type { Prescription } from '@/types/prescription'
 
 export const usePrescriptionList = () => {
-  const loading = ref(false)
-  const prescriptions = ref<Prescription[]>([])
-
-  const fetchPrescriptions = async () => {
-    loading.value = true
-    try {
-      const response = await prescriptionApi.getPrescriptions()
-      prescriptions.value = response.data
-    } catch (error) {
-      ElMessage.error('加载处方列表失败')
-      console.error('Failed to fetch prescriptions:', error)
-    } finally {
-      loading.value = false
-    }
-  }
+  // Use unified pagination composable
+  const pagination = usePagination<Prescription>({
+    fetchFn: async (params) => {
+      const response = await prescriptionApi.getPrescriptions(params)
+      return response.data
+    },
+  })
 
   const updatePrescriptionStatus = (id: string, status: 'FULFILLED' | 'FAILED') => {
-    const prescription = prescriptions.value.find((p) => p.id === id)
+    const prescription = pagination.data.value.find((p) => p.id === id)
     if (prescription) {
       prescription.status = status
     }
   }
 
   return {
-    loading,
-    prescriptions,
-    fetchPrescriptions,
+    // Expose pagination state and methods
+    loading: pagination.loading,
+    prescriptions: pagination.data,
+    currentPage: pagination.currentPage,
+    pageSize: pagination.pageSize,
+    total: pagination.total,
+    fetchPrescriptions: pagination.fetchData,
+    handlePageChange: pagination.handlePageChange,
+    handleSizeChange: pagination.handleSizeChange,
+
+    // Business logic methods
     updatePrescriptionStatus,
   }
 }
