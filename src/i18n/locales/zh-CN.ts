@@ -97,6 +97,10 @@ export default {
     title: '药房管理',
     pharmacyId: '药房ID',
     pharmacyName: '药房名称',
+    detail: '药房详情',
+    allocatedDrugs: '分配药品清单',
+    allocationLimit: '分配限额',
+    noAllocatedDrugs: '暂无分配药品',
     totalPharmacies: '共 {count} 家药房',
     
     // Messages
@@ -152,12 +156,17 @@ export default {
   audit: {
     title: '审计日志',
     logId: '日志ID',
+    logDetail: '审计日志详情',
     prescriptionId: '处方ID',
     patientId: '患者ID',
     pharmacyId: '药房ID',
     status: '状态',
     createdAt: '创建时间',
     actions: '操作',
+    drugsRequested: '请求的药品',
+    drugsDispensed: '已配发的药品',
+    noDrugsDispensed: '无配发药品',
+    failureReasons: '失败原因',
     
     // Status
     statusSuccess: '成功',

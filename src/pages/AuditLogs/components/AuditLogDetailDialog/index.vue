@@ -1,7 +1,7 @@
 <template>
   <el-dialog
     v-model="visible"
-    :title="`审计日志详情 - ${log?.id || ''}`"
+    :title="`${t('audit.logDetail')} - ${log?.id || ''}`"
     width="900px"
     @close="handleClose"
   >
@@ -9,36 +9,36 @@
       <template v-if="log">
         <!-- Log Info -->
         <el-descriptions :column="2" border class="log-info">
-          <el-descriptions-item label="日志ID">
+          <el-descriptions-item :label="t('audit.logId')">
             {{ log.id }}
           </el-descriptions-item>
-          <el-descriptions-item label="状态">
+          <el-descriptions-item :label="t('audit.status')">
             <el-tag :type="log.status === 'SUCCESS' ? 'success' : 'danger'">
-              {{ log.status === 'SUCCESS' ? '成功' : '失败' }}
+              {{ log.status === 'SUCCESS' ? t('audit.statusSuccess') : t('audit.statusFailed') }}
             </el-tag>
           </el-descriptions-item>
-          <el-descriptions-item label="处方ID">
+          <el-descriptions-item :label="t('audit.prescriptionId')">
             {{ log.prescriptionId }}
           </el-descriptions-item>
-          <el-descriptions-item label="创建时间">
+          <el-descriptions-item :label="t('audit.createdAt')">
             {{ log.createdAt }}
           </el-descriptions-item>
-          <el-descriptions-item label="患者ID">
+          <el-descriptions-item :label="t('audit.patientId')">
             {{ log.patientId }}
           </el-descriptions-item>
-          <el-descriptions-item label="药房ID">
+          <el-descriptions-item :label="t('audit.pharmacyId')">
             {{ log.pharmacyId }}
           </el-descriptions-item>
         </el-descriptions>
 
         <!-- Drugs Requested -->
         <div class="drugs-section">
-          <h3>请求的药品</h3>
+          <h3>{{ t('audit.drugsRequested') }}</h3>
           <el-table :data="log.drugsRequested" stripe border>
-            <el-table-column prop="drugId" label="药品ID" width="150" />
-            <el-table-column prop="dosage" label="剂量" width="150">
+            <el-table-column prop="drugId" :label="t('drug.drugId')" width="150" />
+            <el-table-column prop="dosage" :label="t('prescription.dosage')" width="150">
               <template #default="{ row }">
-                {{ row.dosage }} 单位
+                {{ row.dosage }} {{ t('prescription.unit') }}
               </template>
             </el-table-column>
           </el-table>
@@ -46,24 +46,24 @@
 
         <!-- Drugs Dispensed -->
         <div class="drugs-section">
-          <h3>已配发的药品</h3>
+          <h3>{{ t('audit.drugsDispensed') }}</h3>
           <el-table :data="log.drugsDispensed" stripe border>
-            <el-table-column prop="drugId" label="药品ID" width="150" />
-            <el-table-column prop="dosage" label="剂量" width="150">
+            <el-table-column prop="drugId" :label="t('drug.drugId')" width="150" />
+            <el-table-column prop="dosage" :label="t('prescription.dosage')" width="150">
               <template #default="{ row }">
-                {{ row.dosage }} 单位
+                {{ row.dosage }} {{ t('prescription.unit') }}
               </template>
             </el-table-column>
           </el-table>
           <el-empty
             v-if="!log.drugsDispensed || log.drugsDispensed.length === 0"
-            description="无配发药品"
+            :description="t('audit.noDrugsDispensed')"
           />
         </div>
 
         <!-- Failure Reasons -->
         <div v-if="log.status === 'FAILED' && log.failureReasons" class="failure-section">
-          <h3>失败原因</h3>
+          <h3>{{ t('audit.failureReasons') }}</h3>
           <el-alert
             v-for="(reason, index) in log.failureReasons"
             :key="index"
@@ -78,13 +78,14 @@
     </div>
 
     <template #footer>
-      <el-button @click="handleClose">关闭</el-button>
+      <el-button @click="handleClose">{{ t('common.close') }}</el-button>
     </template>
   </el-dialog>
 </template>
 
 <script setup lang="ts">
 import { computed } from 'vue'
+import { useI18n } from 'vue-i18n'
 import type { AuditLog } from '@/types/audit'
 
 interface Props {
@@ -98,6 +99,7 @@ interface Emits {
 
 const props = defineProps<Props>()
 const emit = defineEmits<Emits>()
+const { t } = useI18n()
 
 const visible = computed({
   get: () => props.modelValue,

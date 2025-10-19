@@ -97,6 +97,10 @@ export default {
     title: 'Pharmacy Management',
     pharmacyId: 'Pharmacy ID',
     pharmacyName: 'Pharmacy Name',
+    detail: 'Pharmacy Detail',
+    allocatedDrugs: 'Allocated Drugs',
+    allocationLimit: 'Allocation Limit',
+    noAllocatedDrugs: 'No Allocated Drugs',
     totalPharmacies: 'Total {count} pharmacies',
     
     // Messages
@@ -152,12 +156,17 @@ export default {
   audit: {
     title: 'Audit Logs',
     logId: 'Log ID',
+    logDetail: 'Audit Log Detail',
     prescriptionId: 'Prescription ID',
     patientId: 'Patient ID',
     pharmacyId: 'Pharmacy ID',
     status: 'Status',
     createdAt: 'Created At',
     actions: 'Actions',
+    drugsRequested: 'Drugs Requested',
+    drugsDispensed: 'Drugs Dispensed',
+    noDrugsDispensed: 'No Drugs Dispensed',
+    failureReasons: 'Failure Reasons',
     
     // Status
     statusSuccess: 'Success',

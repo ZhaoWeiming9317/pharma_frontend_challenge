@@ -1,7 +1,7 @@
 <template>
   <el-dialog
     v-model="visible"
-    :title="`药房详情 - ${pharmacy?.name || ''}`"
+    :title="`${t('pharmacy.detail')} - ${pharmacy?.name || ''}`"
     width="800px"
     @close="handleClose"
   >
@@ -9,43 +9,44 @@
       <template v-if="pharmacy">
         <!-- Pharmacy Info -->
         <el-descriptions :column="2" border class="pharmacy-info">
-          <el-descriptions-item label="药房ID">
+          <el-descriptions-item :label="t('pharmacy.pharmacyId')">
             {{ pharmacy.id }}
           </el-descriptions-item>
-          <el-descriptions-item label="药房名称">
+          <el-descriptions-item :label="t('pharmacy.pharmacyName')">
             {{ pharmacy.name }}
           </el-descriptions-item>
         </el-descriptions>
 
         <!-- Allocated Drugs Table -->
         <div class="allocated-drugs">
-          <h3>分配药品清单</h3>
+          <h3>{{ t('pharmacy.allocatedDrugs') }}</h3>
           <el-table :data="pharmacy.allocatedDrugs" stripe style="width: 100%">
-            <el-table-column prop="drugId" label="药品ID" width="120" />
-            <el-table-column prop="drugName" label="药品名称" />
-            <el-table-column prop="limit" label="分配限额" width="150">
+            <el-table-column prop="drugId" :label="t('drug.drugId')" width="120" />
+            <el-table-column prop="drugName" :label="t('drug.drugName')" />
+            <el-table-column prop="limit" :label="t('pharmacy.allocationLimit')" width="150">
               <template #default="{ row }">
-                <el-tag type="info">{{ row.limit }} 单位</el-tag>
+                <el-tag type="info">{{ row.limit }} {{ t('prescription.unit') }}</el-tag>
               </template>
             </el-table-column>
           </el-table>
 
           <el-empty
             v-if="!pharmacy.allocatedDrugs || pharmacy.allocatedDrugs.length === 0"
-            description="暂无分配药品"
+            :description="t('pharmacy.noAllocatedDrugs')"
           />
         </div>
       </template>
     </div>
 
     <template #footer>
-      <el-button @click="handleClose">关闭</el-button>
+      <el-button @click="handleClose">{{ t('common.close') }}</el-button>
     </template>
   </el-dialog>
 </template>
 
 <script setup lang="ts">
 import { computed } from 'vue'
+import { useI18n } from 'vue-i18n'
 import type { Pharmacy } from '@/types/pharmacy'
 
 interface Props {
@@ -58,11 +59,9 @@ interface Emits {
   (e: 'update:modelValue', value: boolean): void
 }
 
-const props = withDefaults(defineProps<Props>(), {
-  loading: false,
-})
-
+const props = defineProps<Props>()
 const emit = defineEmits<Emits>()
+const { t } = useI18n()
 
 const visible = computed({
   get: () => props.modelValue,
