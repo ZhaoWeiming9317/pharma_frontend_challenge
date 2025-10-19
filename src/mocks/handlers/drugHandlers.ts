@@ -4,7 +4,7 @@
 
 import { http, HttpResponse } from 'msw'
 import { mockDrugs } from '../data/drugs'
-import type { CreateDrugDto, Drug } from '@/types/drug'
+import type { CreateDrugDto } from '@/types/drug'
 
 const BASE_URL = import.meta.env.VITE_API_BASE_URL || '/api'
 
@@ -49,8 +49,8 @@ export const drugHandlers = [
 
     const body = (await request.json()) as CreateDrugDto
 
-    // Generate new ID
-    const newId = `D${String(mockDrugs.length + 1).padStart(3, '0')}`
+    // Generate new ID with timestamp to ensure uniqueness
+    const newId = `D${Date.now()}`
 
     const newDrug = {
       id: newId,
@@ -60,43 +60,5 @@ export const drugHandlers = [
     mockDrugs.push(newDrug)
 
     return HttpResponse.json(newDrug, { status: 201 })
-  }),
-
-  // PUT /api/drugs/:id - Update drug
-  http.put(`${BASE_URL}/drugs/:id`, async ({ params, request }) => {
-    const { id } = params
-    console.log('🔵 MSW: PUT /drugs/:id', id)
-
-    const body = (await request.json()) as Partial<CreateDrugDto>
-    const index = mockDrugs.findIndex((d) => d.id === id)
-
-    if (index === -1) {
-      return HttpResponse.json({ error: 'Drug not found' }, { status: 404 })
-    }
-
-    const currentDrug = mockDrugs[index]!
-    mockDrugs[index] = {
-      ...currentDrug,
-      ...body,
-      id: currentDrug.id, // Preserve the id
-    } as Drug
-
-    return HttpResponse.json(mockDrugs[index])
-  }),
-
-  // DELETE /api/drugs/:id - Delete drug
-  http.delete(`${BASE_URL}/drugs/:id`, ({ params }) => {
-    const { id } = params
-    console.log('🔵 MSW: DELETE /drugs/:id', id)
-
-    const index = mockDrugs.findIndex((d) => d.id === id)
-
-    if (index === -1) {
-      return HttpResponse.json({ error: 'Drug not found' }, { status: 404 })
-    }
-
-    mockDrugs.splice(index, 1)
-
-    return HttpResponse.json({ success: true }, { status: 204 })
   }),
 ]

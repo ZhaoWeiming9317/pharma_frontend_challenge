@@ -35,23 +35,10 @@
         <el-tag v-else type="success">{{ $t('drug.normal') }}</el-tag>
       </template>
     </el-table-column>
-    <el-table-column :label="$t('common.actions')" width="180" fixed="right">
-      <template #default="{ row }">
-        <el-button type="primary" link @click="handleEdit(row)">
-          <el-icon><Edit /></el-icon>
-          {{ $t('common.edit') }}
-        </el-button>
-        <el-button type="danger" link @click="handleDelete(row)">
-          <el-icon><Delete /></el-icon>
-          {{ $t('common.delete') }}
-        </el-button>
-      </template>
-    </el-table-column>
   </DataTable>
 </template>
 
 <script setup lang="ts">
-import { Edit, Delete } from '@element-plus/icons-vue'
 import { DataTable } from '@/components'
 import type { Drug } from '@/types/drug'
 
@@ -65,8 +52,6 @@ interface Props {
 }
 
 interface Emits {
-  (e: 'edit', drug: Drug): void
-  (e: 'delete', drug: Drug): void
   (e: 'page-change', page: number): void
   (e: 'size-change', size: number): void
 }
@@ -79,17 +64,9 @@ withDefaults(defineProps<Props>(), {
   total: 0,
 })
 
-const emit = defineEmits<Emits>()
+defineEmits<Emits>()
 
 const isExpired = (expiryDate: string): boolean => {
   return new Date(expiryDate) < new Date()
-}
-
-const handleEdit = (drug: Drug) => {
-  emit('edit', drug)
-}
-
-const handleDelete = (drug: Drug) => {
-  emit('delete', drug)
 }
 </script>

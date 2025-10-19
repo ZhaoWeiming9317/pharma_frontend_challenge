@@ -3,11 +3,11 @@
  * Uses unified pagination composable
  */
 
-import { ElMessage, ElMessageBox } from 'element-plus'
+import { ElMessage } from 'element-plus'
 import { useI18n } from 'vue-i18n'
 import { usePagination } from '@/composables/usePagination'
 import { drugApi } from '@/api'
-import type { Drug, CreateDrugDto, UpdateDrugDto } from '@/types/drug'
+import type { Drug, CreateDrugDto } from '@/types/drug'
 
 export const useDrugList = () => {
   const { t } = useI18n()
@@ -33,39 +33,6 @@ export const useDrugList = () => {
     }
   }
 
-  const updateDrug = async (data: UpdateDrugDto) => {
-    try {
-      const response = await drugApi.updateDrug(data.id, data)
-      await pagination.refresh() // Refresh to get updated data
-      ElMessage.success(t('drug.messages.updateSuccess'))
-      return response.data
-    } catch (error) {
-      ElMessage.error(t('drug.messages.updateFailed'))
-      console.error('Failed to update drug:', error)
-      throw error
-    }
-  }
-
-  const deleteDrug = async (id: string) => {
-    try {
-      await ElMessageBox.confirm(t('drug.messages.deleteConfirm'), t('common.warning'), {
-        confirmButtonText: t('common.confirm'),
-        cancelButtonText: t('common.cancel'),
-        type: 'warning',
-      })
-
-      await drugApi.deleteDrug(id)
-      await pagination.refresh() // Refresh to get updated pagination
-      ElMessage.success(t('drug.messages.deleteSuccess'))
-    } catch (error: any) {
-      if (error !== 'cancel') {
-        ElMessage.error(t('drug.messages.deleteFailed'))
-        console.error('Failed to delete drug:', error)
-        throw error
-      }
-    }
-  }
-
   return {
     // Expose pagination state and methods
     loading: pagination.loading,
@@ -79,7 +46,5 @@ export const useDrugList = () => {
 
     // Business logic methods
     addDrug,
-    updateDrug,
-    deleteDrug,
   }
 }

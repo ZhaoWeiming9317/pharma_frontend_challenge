@@ -46,11 +46,13 @@ This project uses **MSW (Mock Service Worker)** for API mocking. The mock server
 3. **No backend server needed for development** - Frontend can run independently without backend dependencies
 
 **Mock data includes:**
+
 - Drug list with CRUD operations
 - Pharmacy list with drug allocations
 - Prescription management
 
 **Configuration:**
+
 - Development mode: `.env.development` (mock enabled by default)
 - Mock mode: `.env.mock` (explicit mock mode)
 - Production mode: `.env.production` (real API)
@@ -78,6 +80,7 @@ npm run type-check
 ```
 
 **Test Coverage:**
+
 - ✅ Utility functions (validation logic)
 - ✅ Composables (DataTable logic)
 - ✅ API services (Drug CRUD operations)
@@ -113,21 +116,49 @@ pharma_frontend_challenge/
 
 ## 🎯 Features
 
-### Drug Management
-- ✅ List, create, edit, delete drugs
-- ✅ Search and filter
-- ✅ Pagination
+### 1. 📦 Drug Management
 
-### Pharmacy Management
-- ✅ List pharmacies
-- ✅ View drug allocations
-- ✅ Allocation limit management
+- ✅ View all drugs with ID, name, manufacturer, batch, expiry, stock, and limit
+- ✅ Visual marking for expired drugs
+- ✅ Add new drugs with form validation
+- ✅ Inline field-level validation errors
+- ✅ Backend pagination support
 
-### Prescription Management
-- ✅ Create prescriptions
-- ✅ Validate drug availability
-- ✅ Check allocation limits
+### 2. 🏥 Pharmacy Management
+
+- ✅ View list of all pharmacies
+- ✅ Click to view pharmacy details
+- ✅ Display allocated drugs with limits
+- ✅ Backend pagination support
+
+### 3. 💊 Prescription Management
+
+- ✅ View prescription dashboard with status
+- ✅ Open prescription details showing:
+  - Requested drugs with dosage
+  - Allocation and expiry validation
+  - Visual status indicators
+- ✅ Fulfill prescriptions with validation
+- ✅ Block fulfillment if drugs are invalid
+- ✅ Display detailed error messages
+- ✅ Backend pagination support
+
+### 4. 📑 Audit Logs
+
+- ✅ View audit log table with prescription/patient/pharmacy ID and status
+- ✅ Filter by patient ID, pharmacy ID, and status
+- ✅ Click log to view details:
+  - Requested drugs
+  - Dispensed drugs
+  - Failure reasons (if failed)
+- ✅ Backend pagination + filter support
+
+### Additional Features
+
+- ✅ Unified pagination system across all pages
 - ✅ Multi-language support (EN/ZH)
+- ✅ Pre-commit hooks for code quality
+- ✅ Comprehensive test coverage (53 tests)
 
 ## 🛠️ Tech Stack
 
@@ -147,11 +178,15 @@ pharma_frontend_challenge/
 
 1. **Mock Data Persistence**: Mock data is stored in memory and resets on page refresh. No local storage or backend persistence is implemented.
 
-2. **API Endpoints**: The application assumes a RESTful API structure with endpoints like `/api/drugs`, `/api/pharmacies`, `/api/prescriptions`.
+2. **API Endpoints**: The application uses a RESTful API structure:
+   - Drugs: `GET /drugs`, `POST /drugs`
+   - Pharmacies: `GET /pharmacies`, `GET /pharmacies/:id`
+   - Prescriptions: `GET /prescriptions`, `GET /prescriptions/:id`, `POST /prescriptions/:id/fulfill`
+   - Audit Logs: `GET /audit-logs` (with filters)
 
 3. **Authentication**: No authentication/authorization is implemented. The system assumes all users have full access.
 
-4. **Drug Allocation Logic**: 
+4. **Drug Allocation Logic**:
    - Each pharmacy has a predefined allocation limit for specific drugs
    - Prescriptions cannot exceed the pharmacy's allocation limit
    - No real-time inventory tracking is implemented
@@ -177,12 +212,14 @@ pharma_frontend_challenge/
 ### Switching Between Mock and Real API
 
 **Option 1: Use different npm scripts**
+
 ```bash
 npm run dev   # Uses .env.development (mock enabled)
 npm run mock  # Uses .env.mock (mock enabled)
 ```
 
 **Option 2: Modify environment file**
+
 ```bash
 # In .env.development
 VITE_USE_MOCK=false  # Disable mock, use real API

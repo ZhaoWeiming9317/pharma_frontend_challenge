@@ -52,29 +52,6 @@ const server = setupServer(
     mockDrugs.push(newDrug)
     return HttpResponse.json(newDrug, { status: 201 })
   }),
-  http.put('/api/drugs/:id', async ({ params, request }) => {
-    const { id } = params
-    const body = (await request.json()) as Partial<Drug>
-    const index = mockDrugs.findIndex((d) => d.id === id)
-
-    if (index === -1) {
-      return HttpResponse.json({ error: 'Drug not found' }, { status: 404 })
-    }
-
-    mockDrugs[index] = { ...mockDrugs[index]!, ...body, id: mockDrugs[index]!.id }
-    return HttpResponse.json(mockDrugs[index])
-  }),
-  http.delete('/api/drugs/:id', ({ params }) => {
-    const { id } = params
-    const index = mockDrugs.findIndex((d) => d.id === id)
-
-    if (index === -1) {
-      return HttpResponse.json({ error: 'Drug not found' }, { status: 404 })
-    }
-
-    mockDrugs.splice(index, 1)
-    return HttpResponse.json({}, { status: 204 })
-  }),
 )
 
 beforeAll(() => server.listen())
@@ -146,47 +123,6 @@ describe('Drug API', () => {
       const createdDrug = response.data
 
       expect(createdDrug.id).toMatch(/^D\d+$/)
-    })
-  })
-
-  describe('updateDrug', () => {
-    it('should update an existing drug', async () => {
-      const updateData = {
-        name: 'Updated Aspirin',
-        stock: 200,
-      }
-
-      const response = await drugApi.updateDrug('D001', updateData)
-      const updatedDrug = response.data
-
-      expect(updatedDrug.id).toBe('D001')
-      expect(updatedDrug.name).toBe('Updated Aspirin')
-      expect(updatedDrug.stock).toBe(200)
-    })
-
-    it('should return 404 for non-existent drug', async () => {
-      try {
-        await drugApi.updateDrug('INVALID_ID', { stock: 100 })
-        expect.fail('Should have thrown an error')
-      } catch (error: any) {
-        expect(error.response?.status).toBe(404)
-      }
-    })
-  })
-
-  describe('deleteDrug', () => {
-    it('should delete an existing drug', async () => {
-      const response = await drugApi.deleteDrug('D001')
-      expect(response.status).toBe(204)
-    })
-
-    it('should return 404 when deleting non-existent drug', async () => {
-      try {
-        await drugApi.deleteDrug('INVALID_ID')
-        expect.fail('Should have thrown an error')
-      } catch (error: any) {
-        expect(error.response?.status).toBe(404)
-      }
     })
   })
 })
