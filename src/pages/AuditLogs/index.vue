@@ -30,8 +30,8 @@
 <script setup lang="ts">
 import { computed, onMounted } from 'vue'
 import { PageHeader } from '@/components'
-import { FilterPanel, AuditLogsTable, AuditLogDetailDialog } from './components'
-import { useAuditLogs, useAuditLogDetail } from './composables'
+import { FilterPanel, AuditLogsTable, AuditLogDetailDialog, useAuditLogDetail } from './components'
+import { useAuditLogs } from './useAuditLogs'
 import type { AuditLog, AuditLogFilter } from '@/types/audit'
 
 // Composables

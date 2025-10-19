@@ -26,8 +26,8 @@
 import { onMounted } from 'vue'
 import { Plus } from '@element-plus/icons-vue'
 import { PageHeader } from '@/components'
-import { DrugTable, AddDrugDialog } from './components'
-import { useDrugList, useAddDrugDialog } from './composables'
+import { DrugTable, AddDrugDialog, useAddDrugDialog } from './components'
+import { useDrugList } from './useDrugList'
 import type { CreateDrugDto } from '@/types/drug'
 
 // Composables (page-level data management)

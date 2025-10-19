@@ -4,7 +4,7 @@
 
 import { http, HttpResponse } from 'msw'
 import { mockDrugs, isDrugExpired } from '../data/drugs'
-import type { CreateDrugDto } from '@/types/drug'
+import type { CreateDrugDto, Drug } from '@/types/drug'
 
 const BASE_URL = import.meta.env.VITE_API_BASE_URL || '/api'
 
@@ -66,10 +66,12 @@ export const drugHandlers = [
       )
     }
     
+    const currentDrug = mockDrugs[index]!
     mockDrugs[index] = {
-      ...mockDrugs[index],
+      ...currentDrug,
       ...body,
-    }
+      id: currentDrug.id, // Preserve the id
+    } as Drug
     
     return HttpResponse.json(mockDrugs[index])
   }),

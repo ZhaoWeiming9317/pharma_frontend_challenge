@@ -31,8 +31,8 @@
 <script setup lang="ts">
 import { computed, onMounted } from 'vue'
 import { PageHeader } from '@/components'
-import { PrescriptionTable, PrescriptionDetailDialog } from './components'
-import { usePrescriptionList, usePrescriptionDetail } from './composables'
+import { PrescriptionTable, PrescriptionDetailDialog, usePrescriptionDetail } from './components'
+import { usePrescriptionList } from './usePrescriptionList'
 import { usePrescriptionStore } from '@/stores'
 import type { Prescription, PrescriptionDetail } from '@/types/prescription'
 

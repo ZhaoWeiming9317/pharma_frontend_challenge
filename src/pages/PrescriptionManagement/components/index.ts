@@ -2,5 +2,6 @@
  * Components exports
  */
 
-export { default as PrescriptionTable } from './PrescriptionTable.vue'
-export { default as PrescriptionDetailDialog } from './PrescriptionDetailDialog.vue'
+export { default as PrescriptionTable } from './PrescriptionTable/index.vue'
+export { default as PrescriptionDetailDialog } from './PrescriptionDetailDialog/index.vue'
+export { usePrescriptionDetail } from './PrescriptionDetailDialog/usePrescriptionDetail'
