@@ -1,0 +1,34 @@
+.data-table {
+  width: 100%;
+
+  // Table styling
+  :deep(.el-table) {
+    font-size: 14px;
+
+    // Header styling
+    .el-table__header th {
+      background-color: #f5f7fa;
+      color: #606266;
+      font-weight: 600;
+    }
+
+    // Row hover effect
+    .el-table__row {
+      &:hover {
+        background-color: #f5f7fa;
+      }
+    }
+
+    // Empty state
+    .el-table__empty-block {
+      padding: 40px 0;
+    }
+  }
+
+  // Pagination styling
+  &__pagination {
+    margin-top: 16px;
+    display: flex;
+    justify-content: flex-end;
+  }
+}
