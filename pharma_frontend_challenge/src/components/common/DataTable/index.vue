@@ -75,7 +75,7 @@
 </template>
 
 <script setup lang="ts">
-import { useBaseTable } from '../BaseTable/useBaseTable'
+import { useDataTable } from './useDataTable'
 import type { DataTableProps, DataTableEmits } from './types'
 
 const props = withDefaults(defineProps<DataTableProps>(), {
@@ -98,7 +98,7 @@ const props = withDefaults(defineProps<DataTableProps>(), {
 const emit = defineEmits<DataTableEmits>()
 
 const { handleSelectionChange, handleRowClick, handleCurrentChange, handleSizeChange } =
-  useBaseTable(emit)
+  useDataTable(emit)
 </script>
 
 <style scoped lang="scss">

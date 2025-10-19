@@ -3,9 +3,25 @@
  * Enhanced table with card wrapper and unified styling
  */
 
-import type { BaseTableProps, BaseTableEmits } from '../BaseTable/types'
-
-export interface DataTableProps extends BaseTableProps {
+export interface DataTableProps {
+  // Table data
+  data: any[]
+  loading?: boolean
+  stripe?: boolean
+  border?: boolean
+  height?: string | number
+  maxHeight?: string | number
+  rowKey?: string
+  emptyText?: string
+  
+  // Pagination props
+  showPagination?: boolean
+  currentPage?: number
+  pageSize?: number
+  pageSizes?: number[]
+  total?: number
+  paginationLayout?: string
+  
   // Card props
   showCard?: boolean
   cardShadow?: 'always' | 'hover' | 'never'
@@ -16,8 +32,11 @@ export interface DataTableProps extends BaseTableProps {
   highlightCurrentRow?: boolean
 }
 
-export interface DataTableEmits extends BaseTableEmits {
-  // Inherits all BaseTable emits
+export interface DataTableEmits {
+  (e: 'selection-change', selection: any[]): void
+  (e: 'row-click', row: any, column: any, event: Event): void
+  (e: 'page-change', page: number): void
+  (e: 'size-change', size: number): void
 }
 
 export const dataTableDefaultProps: Partial<DataTableProps> = {

@@ -10,7 +10,7 @@ const router = createRouter({
     {
       path: '/drugs',
       name: 'DrugManagement',
-      component: () => import('@/page/DrugManagement/index.vue'),
+      component: () => import('@/pages/DrugManagement/index.vue'),
       meta: {
         title: '药品管理',
       },
@@ -18,7 +18,7 @@ const router = createRouter({
     {
       path: '/pharmacies',
       name: 'PharmacyManagement',
-      component: () => import('@/page/PharmacyManagement/index.vue'),
+      component: () => import('@/pages/PharmacyManagement/index.vue'),
       meta: {
         title: '药房管理',
       },
@@ -26,7 +26,7 @@ const router = createRouter({
     {
       path: '/prescriptions',
       name: 'PrescriptionManagement',
-      component: () => import('@/page/PrescriptionManagement/index.vue'),
+      component: () => import('@/pages/PrescriptionManagement/index.vue'),
       meta: {
         title: '处方管理',
       },
@@ -34,17 +34,9 @@ const router = createRouter({
     {
       path: '/audit-logs',
       name: 'AuditLogs',
-      component: () => import('@/page/AuditLogs/index.vue'),
+      component: () => import('@/pages/AuditLogs/index.vue'),
       meta: {
         title: '审计日志',
-      },
-    },
-    {
-      path: '/demo',
-      name: 'ComponentDemo',
-      component: () => import('@/views/ComponentDemo.vue'),
-      meta: {
-        title: '组件演示',
       },
     },
   ],

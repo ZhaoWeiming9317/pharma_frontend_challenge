@@ -1,11 +1,10 @@
 /**
- * BaseTable composable - handles table logic
- * Similar to React custom hooks
+ * DataTable composable - handles table logic
  */
 
-import type { BaseTableEmits } from './types'
+import type { DataTableEmits } from './types'
 
-export function useBaseTable(emit: BaseTableEmits) {
+export function useDataTable(emit: DataTableEmits) {
   const handleSelectionChange = (selection: any[]) => {
     emit('selection-change', selection)
   }
