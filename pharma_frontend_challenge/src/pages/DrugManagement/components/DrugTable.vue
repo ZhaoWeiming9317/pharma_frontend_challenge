@@ -33,7 +33,7 @@
 </template>
 
 <script setup lang="ts">
-import { DataTable } from '@/components/common'
+import { DataTable } from '@/components'
 import type { Drug } from '@/types/drug'
 
 interface Props {

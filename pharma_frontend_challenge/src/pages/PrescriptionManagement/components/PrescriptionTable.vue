@@ -38,7 +38,7 @@
 </template>
 
 <script setup lang="ts">
-import { DataTable } from '@/components/common'
+import { DataTable } from '@/components'
 import { View, Check } from '@element-plus/icons-vue'
 import type { Prescription, PrescriptionStatus } from '@/types/prescription'
 

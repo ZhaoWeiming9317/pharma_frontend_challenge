@@ -19,7 +19,7 @@
 </template>
 
 <script setup lang="ts">
-import { DataTable } from '@/components/common'
+import { DataTable } from '@/components'
 import { View } from '@element-plus/icons-vue'
 import type { PharmacyListItem } from '@/types/pharmacy'
 

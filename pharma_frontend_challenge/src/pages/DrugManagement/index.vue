@@ -25,7 +25,7 @@
 <script setup lang="ts">
 import { onMounted } from 'vue'
 import { Plus } from '@element-plus/icons-vue'
-import { PageHeader } from '@/components/common'
+import { PageHeader } from '@/components'
 import { DrugTable, AddDrugDialog } from './components'
 import { useDrugList, useAddDrugDialog } from './composables'
 import type { CreateDrugDto } from '@/types/drug'

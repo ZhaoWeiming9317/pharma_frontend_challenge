@@ -25,7 +25,7 @@
 
 <script setup lang="ts">
 import { onMounted } from 'vue'
-import { PageHeader } from '@/components/common'
+import { PageHeader } from '@/components'
 import { PharmacyTable, PharmacyDetailDialog } from './components'
 import { usePharmacyList, usePharmacyDetail } from './composables'
 import type { PharmacyListItem } from '@/types/pharmacy'

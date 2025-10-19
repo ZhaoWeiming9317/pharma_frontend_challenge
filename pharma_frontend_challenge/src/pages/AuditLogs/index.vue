@@ -29,7 +29,7 @@
 
 <script setup lang="ts">
 import { computed, onMounted } from 'vue'
-import { PageHeader } from '@/components/common'
+import { PageHeader } from '@/components'
 import { FilterPanel, AuditLogsTable, AuditLogDetailDialog } from './components'
 import { useAuditLogs, useAuditLogDetail } from './composables'
 import type { AuditLog, AuditLogFilter } from '@/types/audit'
