@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { RouterView } from 'vue-router'
-import { LanguageSwitcher } from '@/components'
+import { LanguageSwitcher, TabLayout } from '@/components'
 </script>
 
 <template>
@@ -8,7 +8,9 @@ import { LanguageSwitcher } from '@/components'
     <div class="language-switcher">
       <LanguageSwitcher />
     </div>
-    <RouterView />
+    <TabLayout>
+      <RouterView />
+    </TabLayout>
   </div>
 </template>
 
@@ -29,12 +31,8 @@ body,
 
 .language-switcher {
   position: fixed;
-  top: 20px;
+  top: 16px;
   right: 20px;
-  z-index: 1000;
-}
-
-#app {
-  background-color: #f5f7fa;
+  z-index: 1001;
 }
 </style>
