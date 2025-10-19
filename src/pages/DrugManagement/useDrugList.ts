@@ -5,10 +5,12 @@
 
 import { ref } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
+import { useI18n } from 'vue-i18n'
 import { drugApi } from '@/api'
 import type { Drug, CreateDrugDto, UpdateDrugDto } from '@/types/drug'
 
 export const useDrugList = () => {
+  const { t } = useI18n()
   const loading = ref(false)
   const drugs = ref<Drug[]>([])
 
@@ -18,7 +20,7 @@ export const useDrugList = () => {
       const response = await drugApi.getDrugs()
       drugs.value = response.data
     } catch (error) {
-      ElMessage.error('加载药品列表失败')
+      ElMessage.error(t('drug.messages.loadFailed'))
       console.error('Failed to fetch drugs:', error)
     } finally {
       loading.value = false
@@ -29,10 +31,10 @@ export const useDrugList = () => {
     try {
       const response = await drugApi.createDrug(data)
       drugs.value.push(response.data)
-      ElMessage.success('药品添加成功')
+      ElMessage.success(t('drug.messages.addSuccess'))
       return response.data
     } catch (error) {
-      ElMessage.error('添加药品失败')
+      ElMessage.error(t('drug.messages.addFailed'))
       console.error('Failed to add drug:', error)
       throw error
     }
@@ -45,10 +47,10 @@ export const useDrugList = () => {
       if (index !== -1) {
         drugs.value[index] = response.data
       }
-      ElMessage.success('药品更新成功')
+      ElMessage.success(t('drug.messages.updateSuccess'))
       return response.data
     } catch (error) {
-      ElMessage.error('更新药品失败')
+      ElMessage.error(t('drug.messages.updateFailed'))
       console.error('Failed to update drug:', error)
       throw error
     }
@@ -56,18 +58,21 @@ export const useDrugList = () => {
 
   const deleteDrug = async (id: string) => {
     try {
-      await ElMessageBox.confirm('确定要删除这个药品吗？', '警告', {
-        confirmButtonText: '确定',
-        cancelButtonText: '取消',
+      await ElMessageBox.confirm(
+        t('drug.messages.deleteConfirm'),
+        t('common.warning'),
+        {
+        confirmButtonText: t('common.confirm'),
+        cancelButtonText: t('common.cancel'),
         type: 'warning',
       })
 
       await drugApi.deleteDrug(id)
       drugs.value = drugs.value.filter((d) => d.id !== id)
-      ElMessage.success('药品删除成功')
+      ElMessage.success(t('drug.messages.deleteSuccess'))
     } catch (error: any) {
       if (error !== 'cancel') {
-        ElMessage.error('删除药品失败')
+        ElMessage.error(t('drug.messages.deleteFailed'))
         console.error('Failed to delete drug:', error)
         throw error
       }

@@ -21,6 +21,7 @@ export default {
     error: 'Error',
     warning: 'Warning',
     info: 'Info',
+    none: 'None',
     total: 'Total',
     pending: 'Pending',
     fulfilled: 'Fulfilled',
@@ -82,8 +83,13 @@ export default {
     messages: {
       addSuccess: 'Drug added successfully',
       addFailed: 'Failed to add drug',
+      updateSuccess: 'Drug updated successfully',
+      updateFailed: 'Failed to update drug',
+      deleteSuccess: 'Drug deleted successfully',
+      deleteFailed: 'Failed to delete drug',
+      deleteConfirm: 'Are you sure you want to delete this drug?',
       loadFailed: 'Failed to load drug list',
-      checkForm: 'Please check if the form is filled correctly',
+      checkForm: 'Please check the form',
     },
   },
   
@@ -106,9 +112,19 @@ export default {
     patientId: 'Patient ID',
     patientName: 'Patient Name',
     pharmacyId: 'Pharmacy ID',
+    pharmacyName: 'Pharmacy Name',
     status: 'Status',
     createdAt: 'Created At',
     actions: 'Actions',
+    detail: 'Prescription Detail',
+    drugList: 'Drug List',
+    dosage: 'Dosage',
+    unit: 'unit(s)',
+    validationStatus: 'Validation Status',
+    errorMessage: 'Error Message',
+    exceedsAllocation: 'Exceeds Allocation',
+    fulfillPrescription: 'Fulfill Prescription',
+    fulfillConfirmMessage: 'Please confirm all drug information is correct before fulfilling the prescription',
     
     // Status
     statusPending: 'Pending',
@@ -120,20 +136,6 @@ export default {
       pending: 'Pending',
       fulfilled: 'Fulfilled',
       failed: 'Failed',
-    },
-    
-    // Detail
-    detail: {
-      title: 'Prescription Detail',
-      basicInfo: 'Basic Information',
-      drugList: 'Drug List',
-      drugName: 'Drug Name',
-      quantity: 'Quantity',
-      issueStatus: 'Issue Status',
-      noIssue: 'No Issue',
-      hasIssue: 'Has Issue',
-      isExpired: 'Drug expired',
-      exceedsAllocation: 'Exceeds pharmacy allocation',
     },
     
     // Messages

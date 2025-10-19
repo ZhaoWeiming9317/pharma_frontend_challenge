@@ -1,7 +1,7 @@
 <template>
   <el-dialog
     v-model="visible"
-    :title="`处方详情 - ${prescription?.id || ''}`"
+    :title="`${t('prescription.detail')} - ${prescription?.id || ''}`"
     width="900px"
     @close="handleClose"
   >
@@ -9,56 +9,56 @@
       <template v-if="prescription">
         <!-- Prescription Info -->
         <el-descriptions :column="2" border class="prescription-info">
-          <el-descriptions-item label="处方ID">
+          <el-descriptions-item :label="t('prescription.prescriptionId')">
             {{ prescription.id }}
           </el-descriptions-item>
-          <el-descriptions-item label="状态">
+          <el-descriptions-item :label="t('prescription.status')">
             <el-tag :type="getStatusType(prescription.status)">
               {{ getStatusText(prescription.status) }}
             </el-tag>
           </el-descriptions-item>
-          <el-descriptions-item label="患者ID">
+          <el-descriptions-item :label="t('prescription.patientId')">
             {{ prescription.patientId }}
           </el-descriptions-item>
-          <el-descriptions-item label="患者姓名">
+          <el-descriptions-item :label="t('prescription.patientName')">
             {{ prescription.patientName || '-' }}
           </el-descriptions-item>
-          <el-descriptions-item label="药房ID">
+          <el-descriptions-item :label="t('prescription.pharmacyId')">
             {{ prescription.pharmacyId }}
           </el-descriptions-item>
-          <el-descriptions-item label="药房名称">
+          <el-descriptions-item :label="t('prescription.pharmacyName')">
             {{ prescription.pharmacyName || '-' }}
           </el-descriptions-item>
         </el-descriptions>
 
         <!-- Drugs Detail Table -->
         <div class="drugs-detail">
-          <h3>药品清单</h3>
+          <h3>{{ t('prescription.drugList') }}</h3>
           <el-table :data="prescription.drugsDetail || prescription.drugs" stripe border>
-            <el-table-column prop="drugId" label="药品ID" width="120" />
-            <el-table-column prop="drugName" label="药品名称" width="150">
+            <el-table-column prop="drugId" :label="t('drug.drugId')" width="120" />
+            <el-table-column prop="drugName" :label="t('drug.drugName')" width="150">
               <template #default="{ row }">
                 {{ row.drugName || '-' }}
               </template>
             </el-table-column>
-            <el-table-column prop="dosage" label="剂量" width="120">
+            <el-table-column prop="dosage" :label="t('prescription.dosage')" width="120">
               <template #default="{ row }">
-                {{ row.dosage }} 单位
+                {{ row.dosage }} {{ t('prescription.unit') }}
               </template>
             </el-table-column>
-            <el-table-column label="验证状态" width="150">
+            <el-table-column :label="t('prescription.validationStatus')" width="150">
               <template #default="{ row }">
-                <el-tag v-if="row.isExpired" type="danger">已过期</el-tag>
-                <el-tag v-else-if="row.exceedsAllocation" type="warning">超出限额</el-tag>
-                <el-tag v-else type="success">正常</el-tag>
+                <el-tag v-if="row.isExpired" type="danger">{{ t('drug.expired') }}</el-tag>
+                <el-tag v-else-if="row.exceedsAllocation" type="warning">{{ t('prescription.exceedsAllocation') }}</el-tag>
+                <el-tag v-else type="success">{{ t('drug.normal') }}</el-tag>
               </template>
             </el-table-column>
-            <el-table-column label="错误信息" min-width="200">
+            <el-table-column :label="t('prescription.errorMessage')" min-width="200">
               <template #default="{ row }">
                 <span v-if="row.errorMessage" class="error-message">
                   {{ row.errorMessage }}
                 </span>
-                <span v-else class="success-message">无</span>
+                <span v-else class="success-message">{{ t('common.none') }}</span>
               </template>
             </el-table-column>
           </el-table>
@@ -67,9 +67,9 @@
         <!-- Fulfill Button -->
         <div v-if="prescription.status === 'PENDING'" class="action-section">
           <el-alert
-            title="提示"
+            :title="t('common.info')"
             type="info"
-            description="请确认所有药品信息无误后执行处方"
+            :description="t('prescription.fulfillConfirmMessage')"
             :closable="false"
             show-icon
           />
@@ -81,20 +81,21 @@
             @click="handleFulfill"
           >
             <el-icon><Check /></el-icon>
-            执行处方
+            {{ t('prescription.fulfillPrescription') }}
           </el-button>
         </div>
       </template>
     </div>
 
     <template #footer>
-      <el-button @click="handleClose">关闭</el-button>
+      <el-button @click="handleClose">{{ t('common.close') }}</el-button>
     </template>
   </el-dialog>
 </template>
 
 <script setup lang="ts">
 import { computed } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { Check } from '@element-plus/icons-vue'
 import type { PrescriptionDetail, PrescriptionStatus } from '@/types/prescription'
 
@@ -116,6 +117,7 @@ const props = withDefaults(defineProps<Props>(), {
 })
 
 const emit = defineEmits<Emits>()
+const { t } = useI18n()
 
 const visible = computed({
   get: () => props.modelValue,
@@ -140,9 +142,9 @@ const getStatusType = (status: PrescriptionStatus) => {
 
 const getStatusText = (status: PrescriptionStatus) => {
   const textMap = {
-    PENDING: '待处理',
-    FULFILLED: '已完成',
-    FAILED: '失败',
+    PENDING: t('prescription.statusPending'),
+    FULFILLED: t('prescription.statusFulfilled'),
+    FAILED: t('prescription.statusFailed'),
   }
   return textMap[status] || status
 }

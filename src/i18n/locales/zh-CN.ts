@@ -21,6 +21,7 @@ export default {
     error: '错误',
     warning: '警告',
     info: '信息',
+    none: '无',
     total: '总记录',
     pending: '待处理',
     fulfilled: '已完成',
@@ -82,6 +83,11 @@ export default {
     messages: {
       addSuccess: '添加药品成功',
       addFailed: '添加药品失败',
+      updateSuccess: '药品更新成功',
+      updateFailed: '更新药品失败',
+      deleteSuccess: '药品删除成功',
+      deleteFailed: '删除药品失败',
+      deleteConfirm: '确定要删除这个药品吗？',
       loadFailed: '加载药品列表失败',
       checkForm: '请检查表单填写是否正确',
     },
@@ -106,9 +112,19 @@ export default {
     patientId: '患者ID',
     patientName: '患者姓名',
     pharmacyId: '药房ID',
+    pharmacyName: '药房名称',
     status: '状态',
     createdAt: '创建时间',
     actions: '操作',
+    detail: '处方详情',
+    drugList: '药品清单',
+    dosage: '剂量',
+    unit: '单位',
+    validationStatus: '验证状态',
+    errorMessage: '错误信息',
+    exceedsAllocation: '超出限额',
+    fulfillPrescription: '执行处方',
+    fulfillConfirmMessage: '请确认所有药品信息无误后执行处方',
     
     // Status
     statusPending: '待处理',
@@ -120,20 +136,6 @@ export default {
       pending: '待处理',
       fulfilled: '已完成',
       failed: '失败',
-    },
-    
-    // Detail
-    detail: {
-      title: '处方详情',
-      basicInfo: '基本信息',
-      drugList: '药品列表',
-      drugName: '药品名称',
-      quantity: '数量',
-      issueStatus: '问题状态',
-      noIssue: '无问题',
-      hasIssue: '有问题',
-      isExpired: '药品已过期',
-      exceedsAllocation: '超出药房限额',
     },
     
     // Messages
